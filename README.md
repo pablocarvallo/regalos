@@ -1,73 +1,76 @@
 # Regalos
 
-App de las apps domésticas para llevar las **ideas y compras de regalos** de Flor, Piti, Emi y las mías («Yo»), con la
-foto del producto, el link, la tienda, el precio y la ocasión. Diseño Domésticas 27 con acento frambuesa, skins Vidrio
-y Tinta electrónica. Publicada en **https://pablocarvallo.github.io/regalos/**.
+App de las apps domésticas para las **ideas y compras de regalos de la familia**: Pablo, Flor, Piti y Emi usan la misma
+app, cada una con su link personal. En la versión de cada persona, «Yo» es ella misma y las otras tres son las demás.
+Diseño Domésticas 27 con acento frambuesa, skins Vidrio y Tinta electrónica. Publicada en
+**https://pablocarvallo.github.io/regalos/**.
+
+## Quién ve qué
+
+| Lo que se anota | Quién lo ve |
+| --- | --- |
+| Ideas para uno mismo («Yo»): la lista de deseos | Todos. Aparece en «Quiere» de esa persona en las otras tres versiones, con su foto, precio, tienda, link y nota |
+| Ideas y compras para otra persona | Solo quien las anotó |
+| «Lo regalo yo» sobre una idea de la lista de otra persona | Los demás (menos el dueño de la lista) ven «Ya la regala alguien», sin saber quién |
+| Cumpleaños y ocasiones | Todos: son comunes; si alguien corrige una fecha, se corrige para todos |
+| Presupuestos y totales | Solo cada persona |
+| Nombres de las personas | Solo el teléfono donde se cambian (Piti puede llamarse «Majo» y llamar «Mamá» a Flor) |
+
+Internamente cada persona es un código fijo: `pablo`, `flor`, `piti` y `emi`. No se pueden agregar personas.
 
 ## Pantallas
 
-- **Regalos**: lo gastado en el año en todas las personas (compras, por entregar e ideas), avisos de las fechas que se
-  acercan sin regalo comprado, una tarjeta por persona con su total del año (y su presupuesto, si tiene), lo que falta
-  por entregar y las próximas fechas. Al tocar una persona: su total, sus ideas y sus compras del año, el gasto por
-  ocasión con su presupuesto, y su cumpleaños.
-- **Fechas**: cumpleaños y ocasiones de los próximos 12 meses con los días que faltan y si ya hay regalo para cada
-  persona. Ámbar a 14 días o menos sin regalo comprado; rojo a 7 días o menos.
-- **Ajustes**: conexión con GitHub, personas (nombre, cumpleaños, presupuesto al año y por ocasión, ocultar), ocasiones
-  (fecha fija, día de la semana del mes, como el segundo domingo de mayo, o sin fecha; para quién), enlace para compartir
-  mis ideas, apariencia y respaldo.
+- **Regalos**: lo que he gastado en el año, avisos de fechas cercanas sin regalo comprado, una tarjeta por persona y
+  «Por entregar». Al tocar a otra persona: **Quiere** (su lista de deseos), **Mis ideas** para ella y **Compras** del
+  año, con el gasto por ocasión y mi presupuesto. Al tocar «Yo»: mis ideas (las ven los demás) y lo recibido.
+- **Fechas**: cumpleaños y ocasiones de los próximos 12 meses con los días que faltan. Nadie se regala a sí mismo: el
+  Día de la Madre (para Flor) no le aparece a Flor. Ámbar a 14 días sin regalo comprado; rojo a 7.
+- **Ajustes**: conexión, links de la familia (solo Pablo), nombres, cumpleaños, mis presupuestos, ocasiones, apariencia
+  y respaldo.
 
-El botón **+** anota un regalo: foto (galería o cámara), link con **Traer** (busca foto, nombre y precio en la página
-de la tienda), qué es, tienda, precio, para quién, estado (idea, comprado o entregado; para «Yo», idea o recibido),
-fecha de compra, ocasión y año, y una nota.
+## Entrar
 
-## Reglas
-
-- **Total gastado**: suma el precio de lo comprado y entregado de cada persona. Las ideas no suman, ni lo que es para
-  «Yo» (son regalos para uno mismo). Una compra sin precio no suma y se avisa.
-- **Año**: cada regalo pertenece al año de su ocasión (lo comprado en diciembre para un cumpleaños de marzo suma en el
-  año de ese cumpleaños). Los regalos «Sin ocasión» suman en el año de la compra. Al anotar, se propone el año de la
-  próxima vez que llega esa ocasión para esa persona.
-- **Presupuesto**: por persona, al año y por ocasión. Ámbar al 90 %, rojo al pasarse.
-- **Ocasiones**: parten con Cumpleaños, Navidad, Aniversario, Día de la Madre (segundo domingo de mayo) y Sin ocasión;
-  se pueden agregar, cambiar y borrar (Cumpleaños y Sin ocasión no se borran). Al borrar una, sus regalos quedan «Sin
-  ocasión».
-- **Personas**: parten con Flor, Piti, Emi y Yo. Una persona con regalos no se borra: se oculta.
+- **Flor, Piti y Emi**: con su link personal (`…/regalos/?k=<llave>`). Al abrirlo quedan conectadas. En iPhone, el link
+  se agrega a la pantalla de inicio desde Safari (Compartir → Agregar a inicio) y la app instalada entra sola; en
+  Android, desde Chrome (⋮ → Agregar a la pantalla principal). Si no, en la pantalla de inicio se puede pegar el link.
+- **Pablo**: con su llave de dispositivo (código de 8 letras de la tarea Llaves de pablocarvallo/datos). Entra como
+  `pablo` y además administra los links en Ajustes → Links de la familia: crear, enviar, copiar o cambiar (el link
+  anterior deja de funcionar).
 
 ## Datos
 
-`regalos.json` en el repositorio privado pablocarvallo/datos, a través de domesticas-api (`/api/datos`) con la llave de
-cada iPhone; cada foto en su propio archivo, `regalos/fotos/<id>.json`, achicada en el iPhone (lado mayor de 1000 px o
-menos, JPEG). Las fotos quedan además en el iPhone (IndexedDB) para verlas sin conexión.
+En el repositorio privado pablocarvallo/datos, a través de `/api/regalos` de domesticas-api, que filtra lo que ve cada
+persona:
 
-- Cada cambio se aplica al tiro en pantalla y queda en una cola en el iPhone hasta que se guarda en GitHub
-  (`calculos.js` → `aplicar`). Si otro dispositivo guardó antes (409), se vuelve a leer y se aplican de nuevo los
-  pendientes. Las fotos nuevas se suben antes y las borradas se eliminan después.
-- Sin conexión, los cambios esperan en el iPhone y se guardan al volver la señal.
+- `regalos/comun.json`: cumpleaños (`personas`) y `ocasiones`.
+- `regalos/<código>.json`: regalos y presupuestos de cada persona.
+- `regalos/fotos/<código>/<id>.json`: fotos, achicadas en el teléfono (lado mayor de 1000 px o menos, JPEG). «Lo regalo
+  yo» copia la foto de la idea a la carpeta propia.
+- La llave de cada link está en `dispositivos.json` (tipo `regalos`, con su persona) y el link, para que Pablo lo pueda
+  volver a enviar, en `regalos/enlaces.json`.
 
-## Compartir mis ideas
+Cada cambio se aplica al tiro en pantalla y queda en una cola en el teléfono hasta que se guarda (`calculos.js` →
+`aplicar`). Si otro teléfono guardó antes (409), se vuelve a leer y se aplican de nuevo los pendientes. La versión 1.0
+(`regalos.json`, solo de Pablo) se pasa sola a la compartida la primera vez que alguien abre la 2.0.
 
-Ajustes → Compartir mis ideas → **Crear enlace**. El enlace (`lista.html#<enlace>`) muestra, de solo lectura, las ideas
-de «Yo» aún no recibidas: foto, nombre, tienda, precio, ocasión y link. No muestra notas ni nada de las demás personas.
-Lo entrega `/api/compartir` de domesticas-api. «Cambiar enlace» deja sin efecto el anterior; «Desactivar» lo apaga.
+## Reglas
 
-## Instalar en el iPhone
-
-1. Activar GitHub Pages en el repositorio (Settings → Pages → rama `main`, carpeta raíz).
-2. Abrir https://pablocarvallo.github.io/regalos/ en Safari y tocar **Compartir → Agregar a inicio**.
-3. Conectar el iPhone: en pablocarvallo/datos, **Actions → Llaves → Run workflow** (acción `crear`, tipo
-   `dispositivo`); escribir el código en Regalos → Ajustes → Conexión.
-
-Las versiones nuevas llegan solas al abrir la app.
+- **Total gastado**: lo comprado y entregado por quien mira, por persona. Las ideas no suman, ni lo de «Yo».
+- **Año**: cada regalo pertenece al año de su ocasión; los «Sin ocasión», al año de la compra.
+- **Presupuesto**: por persona, al año y por ocasión. Ámbar al 90 %, rojo al pasarse.
+- **Ocasiones**: parten con Cumpleaños, Navidad, Aniversario (para Flor y Pablo), Día de la Madre (segundo domingo de
+  mayo, para Flor) y Sin ocasión. Cumpleaños y Sin ocasión no se borran.
 
 ## Desarrollo
 
-- Una sola página (`index.html`) más `calculos.js` (reglas, sin pantalla) y `lista.html` (página para compartir). Sin
-  dependencias externas.
+- Una sola página (`index.html`) más `calculos.js` (reglas, sin pantalla). Sin dependencias externas.
 - Diseño: los bloques `D27:TOKENS`, `D27:COMP` y `D27:SKINS` se copian desde `casa/diseno27/` con
-  `python3 casa/herramientas/aplicar-diseno27.py index.html lista.html`; lo propio va entre `/*APP:START*/` y `/*APP:END*/`.
-- Pruebas: `TZ=America/Santiago node --test pruebas/*.test.js`.
+  `python3 casa/herramientas/aplicar-diseno27.py index.html`; lo propio va entre `/*APP:START*/` y `/*APP:END*/`.
+- Pruebas: `TZ=America/Santiago node --test pruebas/*.test.js`. Las de `/api/regalos` están en pablocarvallo/api.
 - Al publicar, subir `VERSION` en `calculos.js` y `CACHE` en `sw.js`.
 
 ## Versiones
 
-- **1.0.0** (30 nov 2026): primera versión.
+- **2.0.0** (30 nov 2026): Regalos en familia. Links personales, listas de deseos compartidas, «Lo regalo yo»,
+  cumpleaños y ocasiones comunes, nombres por teléfono. Se quita el enlace público de solo lectura.
+- **1.0.0** (30 nov 2026): primera versión, solo para Pablo.

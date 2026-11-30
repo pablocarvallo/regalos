@@ -1,8 +1,13 @@
 // Regalos · cálculos y cambios de los datos. Sin pantalla: lo usan la app (index.html) y las pruebas
-// (TZ=America/Santiago node --test pruebas/*.test.js). Los datos viven en regalos.json de pablocarvallo/datos; las fotos,
-// una por archivo, en regalos/fotos/<id>.json.
+// (TZ=America/Santiago node --test pruebas/*.test.js).
+//
+// Regalos es compartido entre Pablo, Flor, Piti y Emi (códigos fijos: pablo, flor, piti, emi). En pablocarvallo/datos,
+// a través de /api/regalos de domesticas-api: cada persona tiene su archivo (regalos/<código>.json) con sus ideas y
+// compras y sus presupuestos, y todos comparten regalos/comun.json (cumpleaños y ocasiones). Cada una ve lo suyo y las
+// listas de deseos de las demás (lo que cada una anota para sí misma), marcadas «tomada» si otra persona ya decidió
+// regalarla. Los nombres de las personas son solo de cada teléfono: el sistema usa siempre los códigos.
 
-export const VERSION = '1.0.0';
+export const VERSION = '2.0.0';
 
 /* ---------- Fechas: claves «AAAA-MM-DD» en la hora del iPhone (Chile) ---------- */
 const pad = (n) => (n < 10 ? '0' : '') + n;
@@ -31,46 +36,62 @@ export function esDiaMes(dm) {
   return !!m && +m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= ultimoDia(2024, +m[1]);   // 2024: acepta el 29 de febrero
 }
 
-/* ---------- Plantilla (lo que hay en pablocarvallo/datos al empezar) ---------- */
-// personas: { id, nombre, tipo: 'persona' | 'yo', cumple: 'MM-DD' | null, presupuesto: { anual, ocasiones: { id: monto } }, oculta }
-// ocasiones: { id, nombre, fecha: { tipo: 'cumple' | 'fija' (dia, mes) | 'semana' (n, dia, mes) | 'ninguna' }, para: [ids] | null }
-// regalos: { id, persona, titulo, tienda, url, precio, foto, ocasion, anio, estado, creado, comprado, entregado, nota }
-//   estado: 'idea' | 'comprado' | 'entregado' (para las personas) o 'idea' | 'recibido' (para «Yo»)
-export const PLANTILLA = {
-  version: 1,
-  personas: [
-    { id: 'flor', nombre: 'Flor', tipo: 'persona', cumple: null, presupuesto: null, oculta: false },
-    { id: 'piti', nombre: 'Piti', tipo: 'persona', cumple: null, presupuesto: null, oculta: false },
-    { id: 'emi', nombre: 'Emi', tipo: 'persona', cumple: null, presupuesto: null, oculta: false },
-    { id: 'yo', nombre: 'Yo', tipo: 'yo', cumple: null, presupuesto: null, oculta: false },
-  ],
-  ocasiones: [
-    { id: 'cumple', nombre: 'Cumpleaños', fecha: { tipo: 'cumple' }, para: null },
-    { id: 'navidad', nombre: 'Navidad', fecha: { tipo: 'fija', dia: 25, mes: 12 }, para: null },
-    { id: 'aniversario', nombre: 'Aniversario', fecha: { tipo: 'ninguna' }, para: null },
-    { id: 'madre', nombre: 'Día de la Madre', fecha: { tipo: 'semana', n: 2, dia: 0, mes: 5 }, para: null },
-    { id: 'ninguna', nombre: 'Sin ocasión', fecha: { tipo: 'ninguna' }, para: null },
-  ],
-  regalos: [],
-  compartir: { activo: false, token: null, nombre: 'Pablo' },
-};
+/* ---------- Personas, archivos y vista ---------- */
+export const PERSONAS = ['pablo', 'flor', 'piti', 'emi'];
+export const NOMBRES = { pablo: 'Pablo', flor: 'Flor', piti: 'Piti', emi: 'Emi' };
+// comun:  { personas: [{ id, cumple: 'MM-DD' | null }], ocasiones: [{ id, nombre, fecha, para: [códigos] | null }] }
+//   fecha: { tipo: 'cumple' | 'fija' (dia, mes) | 'semana' (n, dia, mes) | 'ninguna' }
+// mios:   { regalos: [...], presupuestos: { código: { anual, ocasiones: { id: monto } } } }
+// regalo: { id, persona, titulo, tienda, url, precio, foto, ocasion, anio, estado, creado, comprado, entregado, recibido,
+//           nota, origen: { autor, id } | null }   origen: la idea de la lista de deseos de otra persona que se regala
+//   estado: 'idea' | 'comprado' | 'entregado' (para otra persona) o 'idea' | 'recibido' (para uno mismo)
+// deseo (de otra persona, solo lectura): { id, autor, persona, titulo, tienda, url, precio, foto, ocasion, anio, nota, tomada }
+export const OCASIONES = [
+  { id: 'cumple', nombre: 'Cumpleaños', fecha: { tipo: 'cumple' }, para: null },
+  { id: 'navidad', nombre: 'Navidad', fecha: { tipo: 'fija', dia: 25, mes: 12 }, para: null },
+  { id: 'aniversario', nombre: 'Aniversario', fecha: { tipo: 'ninguna' }, para: ['flor', 'pablo'] },
+  { id: 'madre', nombre: 'Día de la Madre', fecha: { tipo: 'semana', n: 2, dia: 0, mes: 5 }, para: ['flor'] },
+  { id: 'ninguna', nombre: 'Sin ocasión', fecha: { tipo: 'ninguna' }, para: null },
+];
 export const FIJAS = ['cumple', 'ninguna'];   // ocasiones que no se pueden borrar ni cambiar de tipo
 export const ESTADOS = { idea: 'Idea', comprado: 'Comprado', entregado: 'Entregado', recibido: 'Recibido' };
 export const ESTADOS_PERSONA = ['idea', 'comprado', 'entregado'];
 export const ESTADOS_YO = ['idea', 'recibido'];
 
-export function normalizar(d) {
-  const x = copiar(d && typeof d === 'object' ? d : PLANTILLA);
-  x.personas = Array.isArray(x.personas) && x.personas.length ? x.personas : copiar(PLANTILLA.personas);
-  x.ocasiones = Array.isArray(x.ocasiones) && x.ocasiones.length ? x.ocasiones : copiar(PLANTILLA.ocasiones);
-  for (const id of FIJAS) if (!x.ocasiones.some((o) => o.id === id)) x.ocasiones.push(copiar(PLANTILLA.ocasiones.find((o) => o.id === id)));
-  x.regalos = Array.isArray(x.regalos) ? x.regalos : [];
-  x.compartir = Object.assign({ activo: false, token: null, nombre: 'Pablo' }, x.compartir || {});
+export function normalizarComun(c) {
+  const x = copiar(c && typeof c === 'object' ? c : {});
+  const cumple = new Map((Array.isArray(x.personas) ? x.personas : []).map((p) => [p.id, p.cumple]));
+  x.personas = PERSONAS.map((id) => ({ id, cumple: esDiaMes(cumple.get(id)) ? cumple.get(id) : null }));
+  x.ocasiones = Array.isArray(x.ocasiones) && x.ocasiones.length ? x.ocasiones : copiar(OCASIONES);
+  for (const id of FIJAS) if (!x.ocasiones.some((o) => o.id === id)) x.ocasiones.push(copiar(OCASIONES.find((o) => o.id === id)));
+  x.version = 2;
   return x;
+}
+export function normalizarMios(m) {
+  const x = copiar(m && typeof m === 'object' ? m : {});
+  x.regalos = Array.isArray(x.regalos) ? x.regalos : [];
+  x.presupuestos = x.presupuestos && typeof x.presupuestos === 'object' ? x.presupuestos : {};
+  x.version = 2;
+  return x;
+}
+// Todo lo que la app necesita, armado desde lo que entrega /api/regalos más los nombres de este teléfono.
+// personas: las otras tres en orden fijo y al final «Yo» (tipo 'yo', con nombre «Yo»).
+export function armar(yo, comun, mios, deseos, nombres) {
+  const c = normalizarComun(comun), m = normalizarMios(mios);
+  const nom = (id) => String((nombres || {})[id] || '').trim() || NOMBRES[id];
+  const orden = PERSONAS.filter((id) => id !== yo).concat(yo);
+  return {
+    yo, miNombre: nom(yo),
+    personas: orden.map((id) => ({ id, nombre: id === yo ? 'Yo' : nom(id), tipo: id === yo ? 'yo' : 'persona', cumple: c.personas.find((p) => p.id === id).cumple, presupuesto: id === yo ? null : m.presupuestos[id] || null })),
+    ocasiones: c.ocasiones,
+    regalos: m.regalos,
+    deseos: (deseos || []).filter((x) => x.autor !== yo && PERSONAS.includes(x.autor)),
+    comun: c, mios: m,
+  };
 }
 export const persona = (d, id) => (d.personas || []).find((p) => p.id === id) || null;
 export const ocasion = (d, id) => (d.ocasiones || []).find((o) => o.id === id) || null;
-export const visibles = (d) => (d.personas || []).filter((p) => !p.oculta);
+export const visibles = (d) => d.personas || [];
 export const yoDe = (d) => (d.personas || []).find((p) => p.tipo === 'yo') || null;
 export const esYo = (d, id) => { const p = persona(d, id); return !!p && p.tipo === 'yo'; };
 export const estadosDe = (d, personaId) => (esYo(d, personaId) ? ESTADOS_YO : ESTADOS_PERSONA);
@@ -79,6 +100,22 @@ export function nombreOcasion(d, r) {
   const o = ocasion(d, r.ocasion);
   if (!o || o.id === 'ninguna') return '';
   return o.nombre + (r.anio ? ' ' + r.anio : '');
+}
+// Lista de deseos de una persona, con lo que corresponde a quien mira: «mio» si la regala él mismo
+export function deseosDe(d, personaId) {
+  return (d.deseos || []).filter((x) => x.autor === personaId).map((x) => {
+    const mio = (d.regalos || []).find((r) => r.origen && r.origen.autor === x.autor && r.origen.id === x.id) || null;
+    return Object.assign({}, x, { mio });
+  }).sort((a, b) => String(b.creado || '').localeCompare(String(a.creado || '')) || String(b.id).localeCompare(String(a.id)));
+}
+// Un regalo propio a partir de una idea de la lista de deseos de otra persona
+export function regaloDesdeDeseo(d, x, hoy, fotoNueva) {
+  const oc = ocasion(d, x.ocasion) ? x.ocasion : 'ninguna';
+  return {
+    id: nuevoId('r'), persona: x.autor, titulo: x.titulo, tienda: x.tienda || '', url: x.url || '', precio: x.precio || null, foto: fotoNueva || null,
+    ocasion: oc, anio: oc === 'ninguna' ? +hoy.slice(0, 4) : x.anio && x.anio >= +hoy.slice(0, 4) ? x.anio : anioSugerido(d, x.autor, oc, hoy),
+    estado: 'idea', creado: hoy, comprado: null, entregado: null, recibido: null, nota: '', origen: { autor: x.autor, id: x.id },
+  };
 }
 
 /* ---------- Fechas de las ocasiones ---------- */
@@ -201,7 +238,7 @@ export function fechasProximas(d, hoy, hasta = 366) {
       continue;
     }
     const f = proximaFecha(o, null, hoy);
-    const ps = (o.para && o.para.length ? o.para : vis.map((p) => p.id)).filter((id) => vis.some((p) => p.id === id));
+    const ps = (o.para && o.para.length ? o.para : vis.map((p) => p.id)).filter((id) => vis.some((p) => p.id === id && p.tipo !== 'yo'));   // nadie se regala a sí mismo
     if (f && ps.length) out.push({ clave: o.id, ocasion: o.id, titulo: o.nombre, fecha: f, personas: ps });
   }
   for (const e of out) {
@@ -209,7 +246,8 @@ export function fechasProximas(d, hoy, hasta = 366) {
     e.anio = +e.fecha.slice(0, 4);
     e.estado = e.personas.map((pid) => {
       const regs = regalosDe(d, pid).filter((r) => r.ocasion === e.ocasion && (anioDe(r) === e.anio || r.estado === 'idea'));
-      return { persona: pid, yo: esYo(d, pid), compras: regs.filter((r) => esCompra(r) && anioDe(r) === e.anio).length, recibidos: regs.filter((r) => r.estado === 'recibido').length, ideas: regs.filter((r) => r.estado === 'idea').length };
+      const quiere = (d.deseos || []).filter((x) => x.autor === pid && x.ocasion === e.ocasion).length;
+      return { persona: pid, yo: esYo(d, pid), compras: regs.filter((r) => esCompra(r) && anioDe(r) === e.anio).length, recibidos: regs.filter((r) => r.estado === 'recibido').length, ideas: regs.filter((r) => r.estado === 'idea').length, quiere };
     });
     const faltaRegalo = e.estado.filter((x) => !x.yo && !x.compras);
     e.faltaPara = faltaRegalo.map((x) => x.persona);
@@ -228,17 +266,19 @@ export function recibidos(d, personaId, anio) { return regalosDe(d, personaId).f
 export function porEntregar(d) { return (d.regalos || []).filter((r) => r.estado === 'comprado' && !esYo(d, r.persona)).sort((a, b) => String(a.comprado || '').localeCompare(String(b.comprado || ''))); }
 
 /* ---------- Cambios ---------- */
-// Cada cambio es { id, tipo, …datos }. aplicar() lo aplica sobre el contenido del archivo y devuelve una copia.
-// Si el guardado choca con el de otro dispositivo, la app vuelve a leer el archivo y aplica de nuevo los cambios
-// pendientes. Los últimos ids aplicados quedan en «ultimos_cambios» para no aplicar dos veces el mismo.
+// Cada cambio es { id, tipo, …datos } y va a un archivo: 'mios' (lo propio) o 'comun' (cumpleaños y ocasiones).
+// aplicar() lo aplica sobre el contenido del archivo y devuelve una copia. Si el guardado choca con el de otro teléfono,
+// la app vuelve a leer y aplica de nuevo los pendientes. Los últimos ids aplicados quedan en «ultimos_cambios» para no
+// aplicar dos veces el mismo.
 const MAX_IDS = 40;
+export const ARCHIVO_DE = { guardarRegalo: 'mios', borrarRegalo: 'mios', presupuesto: 'mios', reemplazar: 'mios', cumple: 'comun', guardarOcasion: 'comun', borrarOcasion: 'comun' };
 export function aplicar(contenido, cambio) {
-  const d = normalizar(contenido);
+  const archivo = ARCHIVO_DE[cambio.tipo];
+  if (!archivo) throw new Error('Cambio desconocido: ' + cambio.tipo);
+  const d = archivo === 'comun' ? normalizarComun(contenido) : normalizarMios(contenido);
   d.ultimos_cambios = Array.isArray(d.ultimos_cambios) ? d.ultimos_cambios : [];
   if (cambio.id && d.ultimos_cambios.includes(cambio.id)) return d;
-  const f = CAMBIOS[cambio.tipo];
-  if (!f) throw new Error('Cambio desconocido: ' + cambio.tipo);
-  f(d, cambio);
+  CAMBIOS[cambio.tipo](d, cambio);
   if (cambio.id) d.ultimos_cambios = d.ultimos_cambios.concat(cambio.id).slice(-MAX_IDS);
   return d;
 }
@@ -246,33 +286,17 @@ function reemplazarPorId(lista, x) { const i = lista.findIndex((y) => y.id === x
 const CAMBIOS = {
   guardarRegalo(d, { regalo }) { reemplazarPorId(d.regalos, regalo); },
   borrarRegalo(d, { ids }) { d.regalos = d.regalos.filter((r) => !ids.includes(r.id)); },
-  guardarPersona(d, { persona: p }) { reemplazarPorId(d.personas, p); },
-  // Solo se borra una persona sin regalos; con regalos se oculta
-  borrarPersona(d, { personaId }) {
-    const p = persona(d, personaId);
-    if (!p || p.tipo === 'yo') return;
-    if (d.regalos.some((r) => r.persona === personaId)) p.oculta = true;
-    else d.personas = d.personas.filter((x) => x.id !== personaId);
-    d.ocasiones.forEach((o) => { if (o.para) o.para = o.para.filter((id) => id !== personaId); });
-  },
+  presupuesto(d, { personaId, presupuesto }) { if (presupuesto) d.presupuestos[personaId] = presupuesto; else delete d.presupuestos[personaId]; },
+  reemplazar(d, { datos }) { const n = normalizarMios(datos); d.regalos = n.regalos; d.presupuestos = n.presupuestos; },
+  cumple(d, { personaId, cumple }) { const p = d.personas.find((x) => x.id === personaId); if (p) p.cumple = esDiaMes(cumple) ? cumple : null; },
   guardarOcasion(d, { ocasion: o }) {
-    const antes = ocasion(d, o.id);
+    const antes = d.ocasiones.find((x) => x.id === o.id);
     if (antes && FIJAS.includes(o.id)) o.fecha = antes.fecha;   // Cumpleaños y Sin ocasión no cambian de tipo
+    if (o.para) o.para = o.para.filter((x) => PERSONAS.includes(x));
     reemplazarPorId(d.ocasiones, o);
   },
-  // Los regalos de una ocasión borrada pasan a «Sin ocasión»
-  borrarOcasion(d, { ocasionId }) {
-    if (FIJAS.includes(ocasionId)) return;
-    d.ocasiones = d.ocasiones.filter((o) => o.id !== ocasionId);
-    d.regalos.forEach((r) => { if (r.ocasion === ocasionId) r.ocasion = 'ninguna'; });
-    d.personas.forEach((p) => { if (p.presupuesto && p.presupuesto.ocasiones) delete p.presupuesto.ocasiones[ocasionId]; });
-  },
-  compartir(d, { compartir }) { d.compartir = Object.assign({}, d.compartir, compartir); },
-  reemplazar(d, { datos }) {
-    const n = normalizar(datos);
-    d.personas = n.personas; d.ocasiones = n.ocasiones; d.regalos = n.regalos;
-    d.compartir = Object.assign({}, n.compartir, { token: d.compartir.token, activo: d.compartir.activo });   // el enlace vigente se mantiene
-  },
+  // Los regalos de una ocasión borrada se muestran como «Sin ocasión»
+  borrarOcasion(d, { ocasionId }) { if (!FIJAS.includes(ocasionId)) d.ocasiones = d.ocasiones.filter((o) => o.id !== ocasionId); },
 };
 
 /* ---------- Revisión de un regalo antes de guardarlo ---------- */
@@ -287,15 +311,16 @@ export function revisarRegalo(d, r) {
   return null;
 }
 
-/* ---------- Respaldo ---------- */
-export function respaldo(d) { const x = normalizar(d); delete x.ultimos_cambios; return JSON.stringify({ app: 'regalos', version: 1, fecha: new Date().toISOString(), datos: x }); }
-export function leerRespaldo(texto) {
+/* ---------- Respaldo (lo propio: regalos y presupuestos) ---------- */
+export function respaldo(d) { const x = normalizarMios(d.mios); delete x.ultimos_cambios; return JSON.stringify({ app: 'regalos', version: 2, de: d.yo, fecha: new Date().toISOString(), datos: x }); }
+export function leerRespaldo(texto, yo) {
   let r;
   try { r = JSON.parse(String(texto || '').trim()); } catch (e) { return { error: 'El texto no es un respaldo de Regalos. Cópialo de nuevo.' }; }
-  const datos = r && r.app === 'regalos' ? r.datos : r;
-  if (!datos || !Array.isArray(datos.regalos) || !Array.isArray(datos.personas)) return { error: 'El texto no es un respaldo de Regalos. Cópialo de nuevo.' };
-  const n = normalizar(datos);
-  return { datos: n, resumen: n.regalos.length + ' ' + plural(n.regalos.length, 'regalo', 'regalos') + ' y ' + n.personas.length + ' ' + plural(n.personas.length, 'persona', 'personas') };
+  if (!r || r.app !== 'regalos' || !r.datos || !Array.isArray(r.datos.regalos)) return { error: 'El texto no es un respaldo de Regalos. Cópialo de nuevo.' };
+  if (r.version === 2 && r.de && r.de !== yo) return { error: 'Ese respaldo es de otra persona.' };
+  const n = normalizarMios(r.datos);
+  if (r.version !== 2) n.regalos = n.regalos.map((x) => Object.assign({}, x, { persona: x.persona === 'yo' ? yo : x.persona, origen: null })).filter((x) => PERSONAS.includes(x.persona));
+  return { datos: n, resumen: n.regalos.length + ' ' + plural(n.regalos.length, 'regalo', 'regalos') };
 }
 
 /* ---------- Precio escrito a mano ---------- */
