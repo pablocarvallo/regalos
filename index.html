@@ -1,0 +1,1623 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Regalos</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Regalos">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#05070c" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=1">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1">
+<script>
+  // Tema antes de pintar, para que no parpadee: automático (el del iPhone), claro u oscuro
+  (function () {
+    var p = {}; try { p = JSON.parse(localStorage.getItem('reg27.prefs')) || {}; } catch (e) {}
+    var oscuro = p.tema === 'oscuro' || (p.tema !== 'claro' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', oscuro ? 'dark' : 'light');
+    // Skin (Ajustes → Apariencia): «vidrio» es el diseño de siempre; los demás están en el bloque D27:SKINS
+    if (p.skin && p.skin !== 'vidrio') document.documentElement.setAttribute('data-skin', p.skin);
+    if (p.skin === 'tinta') {
+      var ms = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < ms.length; i++) { ms[i].setAttribute('data-vidrio', ms[i].content); ms[i].content = /dark/.test(ms[i].media) ? '#0d0d0c' : '#efede6'; }
+    }
+  })();
+</script>
+<style>
+/*D27:TOKENS:START*/
+/* Domésticas 27 — tokens (generado de tokens.json del sistema de diseño). Tema con data-theme="light" | "dark" en <html>. */
+:root,[data-theme="light"]{--fondo:#f2f4f8;--superficie:#ffffff;--superficie-2:#f7f8fb;--vidrio:rgba(255,255,255,0.58);--vidrio-tintado:rgba(255,255,255,0.88);--vidrio-brillo:rgba(255,255,255,0.95);--vidrio-borde:rgba(10,18,40,0.12);--tinta:#0b1220;--tinta-2:#556074;--tinta-3:#8a93a6;--separador:rgba(11,18,32,0.09);--relleno:rgba(118,128,150,0.14);--finanzas-texto:#1f5eff;--finanzas-relleno:#1f5eff;--finanzas-sobre:#ffffff;--finanzas-hi:#2f62fa;--finanzas-lo:#1436b4;--finanzas-brillo:rgba(47,98,250,0.2);--casa-texto:#0a7c76;--casa-relleno:#0a827a;--casa-sobre:#ffffff;--casa-hi:#0a827a;--casa-lo:#065a55;--casa-brillo:rgba(16,163,155,0.2);--noche-texto:#5a4bda;--noche-relleno:#5a4bda;--noche-sobre:#ffffff;--noche-hi:#6a5cf0;--noche-lo:#3a2bb8;--noche-brillo:rgba(106,92,240,0.18);--reloj-rojo:#e5484d;--consulta-texto:#b45309;--consulta-relleno:#f5a00f;--consulta-sobre:#1a1205;--consulta-hi:#ffb547;--consulta-lo:#f59e0b;--consulta-brillo:rgba(245,158,11,0.2);--juegos-texto:#2a2e37;--juegos-relleno:#2a2e37;--juegos-sobre:#ffffff;--juegos-hi:#3a3f4a;--juegos-lo:#15171c;--juegos-brillo:rgba(42,46,55,0.1);--regalos-texto:#c2185b;--regalos-relleno:#d81b60;--regalos-sobre:#ffffff;--regalos-hi:#d92a66;--regalos-lo:#9c1247;--regalos-brillo:rgba(216,27,96,0.16);--positivo:#0e7a42;--negativo:#d92d3a;--aviso:#9a5b00;--aviso-relleno:#ffb224;--sombra-vidrio:inset 0 1px 0 rgba(255,255,255,0.9), 0 0 0 0.5px rgba(10,18,40,0.12), 0 10px 30px rgba(10,18,40,0.1);--sombra-flotante:inset 0 1px 0 rgba(255,255,255,0.95), 0 0 0 0.5px rgba(10,18,40,0.14), 0 18px 40px rgba(10,18,40,0.18);--sombra-heroe:inset 0 1px 0 rgba(255,255,255,0.35), 0 16px 36px rgba(20,54,180,0.22)}
+[data-theme="dark"]{--fondo:#05070c;--superficie:#121826;--superficie-2:#1a2131;--vidrio:rgba(30,37,54,0.52);--vidrio-tintado:rgba(20,25,37,0.9);--vidrio-brillo:rgba(255,255,255,0.3);--vidrio-borde:rgba(0,0,0,0.6);--tinta:#f2f5fb;--tinta-2:#a3adc2;--tinta-3:#6e7891;--separador:rgba(255,255,255,0.1);--relleno:rgba(150,160,185,0.18);--finanzas-texto:#5b8bff;--finanzas-brillo:rgba(91,139,255,0.26);--casa-texto:#4fd6cc;--casa-brillo:rgba(79,214,204,0.2);--noche-texto:#9c92ff;--noche-brillo:rgba(156,146,255,0.18);--consulta-texto:#ffb547;--consulta-brillo:rgba(255,181,71,0.16);--juegos-texto:#e8eaee;--juegos-relleno:#e8eaee;--juegos-sobre:#0b1220;--juegos-brillo:rgba(232,234,238,0.08);--regalos-texto:#ff7aa2;--regalos-brillo:rgba(255,122,162,0.16);--positivo:#3dd68c;--negativo:#ff6b6b;--aviso:#ffb224;--sombra-vidrio:inset 0 1px 0 rgba(255,255,255,0.18), 0 0 0 0.5px rgba(0,0,0,0.6), 0 12px 32px rgba(0,0,0,0.45);--sombra-flotante:inset 0 1px 0 rgba(255,255,255,0.22), 0 0 0 0.5px rgba(0,0,0,0.7), 0 18px 44px rgba(0,0,0,0.6);--sombra-heroe:inset 0 1px 0 rgba(255,255,255,0.25), 0 16px 40px rgba(0,0,0,0.5)}
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--radius-s:10px;--radius-m:16px;--radius-tarjeta:26px;--radius-heroe:32px;--radius-icono:23%;--radius-capsula:999px;--desenfoque-vidrio:28px;--saturacion-vidrio:180%;--desenfoque-barra:20px;--font-sans:-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;--font-rounded:ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif}
+/*D27:TOKENS:END*/
+/*D27:COMP:START*/
+/* Domésticas 27 — componentes. Lee las variables de tokens.css (--fondo, --vidrio, --finanzas-texto…). */
+
+/* ---------- Acento por app ---------- */
+.d-app, [data-app] {
+  --acento: var(--finanzas-texto); --acento-relleno: var(--finanzas-relleno); --acento-sobre: var(--finanzas-sobre);
+  --acento-hi: var(--finanzas-hi); --acento-lo: var(--finanzas-lo); --acento-brillo: var(--finanzas-brillo);
+  --material: var(--vidrio);
+}
+[data-app="casa"] { --acento: var(--casa-texto); --acento-relleno: var(--casa-relleno); --acento-sobre: var(--casa-sobre); --acento-hi: var(--casa-hi); --acento-lo: var(--casa-lo); --acento-brillo: var(--casa-brillo); }
+[data-app="noche"] { --acento: var(--noche-texto); --acento-relleno: var(--noche-relleno); --acento-sobre: var(--noche-sobre); --acento-hi: var(--noche-hi); --acento-lo: var(--noche-lo); --acento-brillo: var(--noche-brillo); }
+[data-app="consulta"] { --acento: var(--consulta-texto); --acento-relleno: var(--consulta-relleno); --acento-sobre: var(--consulta-sobre); --acento-hi: var(--consulta-hi); --acento-lo: var(--consulta-lo); --acento-brillo: var(--consulta-brillo); }
+[data-app="regalos"] { --acento: var(--regalos-texto); --acento-relleno: var(--regalos-relleno); --acento-sobre: var(--regalos-sobre); --acento-hi: var(--regalos-hi); --acento-lo: var(--regalos-lo); --acento-brillo: var(--regalos-brillo); }
+[data-app="juegos"] { --acento: var(--juegos-texto); --acento-relleno: var(--juegos-relleno); --acento-sobre: var(--juegos-sobre); --acento-hi: var(--juegos-hi); --acento-lo: var(--juegos-lo); --acento-brillo: var(--juegos-brillo); }
+
+/* Intensidad del vidrio, como el control de iOS 27: «claro» (por defecto) o «tintado». */
+[data-vidrio="tintado"] { --material: var(--vidrio-tintado); }
+
+/* ---------- Lienzo de la app ---------- */
+.d-app {
+  min-height: 100%;
+  color: var(--tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(120% 55% at 0% -8%, var(--acento-brillo), transparent 62%),
+    radial-gradient(80% 45% at 105% 4%, var(--acento-brillo), transparent 58%),
+    var(--fondo);
+}
+
+/* ---------- Material de vidrio ---------- */
+.d-vidrio {
+  position: relative;
+  background: var(--material, var(--vidrio));
+  -webkit-backdrop-filter: blur(var(--desenfoque-vidrio)) saturate(var(--saturacion-vidrio));
+  backdrop-filter: blur(var(--desenfoque-vidrio)) saturate(var(--saturacion-vidrio));
+  border-radius: var(--radius-tarjeta);
+  box-shadow: var(--sombra-vidrio);
+}
+/* Borde de luz: reflejo arriba a la izquierda y abajo a la derecha. */
+.d-vidrio::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(155deg, var(--vidrio-brillo), transparent 34%, transparent 70%, var(--vidrio-brillo));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: .75;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .d-vidrio, .d-barra, .d-cabecera--fija, .d-boton--vidrio, .d-boton-circular { background: var(--superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .d-vidrio, .d-barra { background: var(--superficie); box-shadow: 0 0 0 1px var(--tinta-2); }
+}
+
+/* ---------- Barra superior ---------- */
+.d-cabecera { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-4) var(--space-2); }
+.d-cabecera h1 { margin: 0; font: 700 34px/41px var(--font-sans); letter-spacing: -0.4px; }
+.d-cabecera .d-antetitulo { display: block; font: 600 13px/18px var(--font-sans); color: var(--tinta-2); }
+.d-cabecera .d-acciones { display: flex; gap: var(--space-2); }
+/* Al pasar contenido por debajo: barra uniforme y esmerilada (comportamiento de iOS 27). */
+.d-cabecera--fija {
+  position: sticky; top: 0; z-index: 5; align-items: center;
+  background: linear-gradient(to bottom, var(--material, var(--vidrio)) 60%, transparent);
+  -webkit-backdrop-filter: blur(var(--desenfoque-barra)) saturate(var(--saturacion-vidrio));
+  backdrop-filter: blur(var(--desenfoque-barra)) saturate(var(--saturacion-vidrio));
+}
+.d-cabecera--fija h1 { font-size: 17px; line-height: 22px; letter-spacing: 0; font-weight: 600; }
+
+/* ---------- Botones ---------- */
+.d-boton {
+  appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 50px; padding: 0 var(--space-6); border-radius: var(--radius-capsula);
+  font: 600 17px/22px var(--font-sans); color: var(--acento-sobre); background: var(--acento-relleno);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 20px -8px var(--acento-relleno);
+  transition: transform .18s cubic-bezier(.3,.7,.4,1.4);
+}
+.d-boton:active { transform: scale(.96); }
+.d-boton--vidrio { color: var(--acento); background: var(--material, var(--vidrio)); box-shadow: var(--sombra-vidrio);
+  -webkit-backdrop-filter: blur(var(--desenfoque-vidrio)) saturate(var(--saturacion-vidrio)); backdrop-filter: blur(var(--desenfoque-vidrio)) saturate(var(--saturacion-vidrio)); }
+.d-boton--discreto { color: var(--acento); background: var(--relleno); box-shadow: none; }
+.d-boton--ancho { width: 100%; }
+.d-boton-circular {
+  appearance: none; border: 0; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--tinta); background: var(--material, var(--vidrio)); box-shadow: var(--sombra-vidrio);
+  -webkit-backdrop-filter: blur(var(--desenfoque-vidrio)) saturate(var(--saturacion-vidrio)); backdrop-filter: blur(var(--desenfoque-vidrio)) saturate(var(--saturacion-vidrio));
+}
+.d-boton-circular svg, .d-boton svg { width: 20px; height: 20px; }
+.d-boton-circular--acento { color: var(--acento-sobre); background: var(--acento-relleno); }
+.d-boton:focus-visible, .d-boton-circular:focus-visible, .d-barra button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+/* ---------- Tarjeta principal ---------- */
+.d-heroe {
+  position: relative; overflow: hidden; border-radius: var(--radius-heroe); padding: var(--space-5);
+  color: var(--acento-sobre);
+  background: linear-gradient(150deg, var(--acento-hi), var(--acento-lo));
+  box-shadow: var(--sombra-heroe);
+}
+.d-heroe::after { /* brillo de vidrio en la esquina */
+  content: ""; position: absolute; width: 220px; height: 220px; right: -70px; top: -90px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 65%, rgba(255,255,255,.34), rgba(255,255,255,0) 62%); pointer-events: none;
+}
+.d-heroe .d-etiqueta { font: 600 13px/18px var(--font-sans); opacity: .92; }
+.d-heroe .d-cifra-grande { display: block; margin-top: var(--space-1); font: 700 44px/48px var(--font-rounded); letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.d-heroe .d-pie { display: flex; gap: var(--space-4); margin-top: var(--space-4); font: 400 15px/20px var(--font-sans); }
+.d-heroe .d-pie b { display: block; font: 600 17px/22px var(--font-rounded); }
+.d-heroe .d-barra-avance { height: 6px; margin-top: var(--space-4); border-radius: 3px; background: rgba(255,255,255,.28); overflow: hidden; }
+.d-heroe .d-barra-avance i { display: block; height: 100%; border-radius: 3px; background: currentColor; }
+
+/* ---------- Lista agrupada ---------- */
+.d-seccion { margin: var(--space-6) var(--space-4) var(--space-2); display: flex; justify-content: space-between; align-items: baseline; }
+.d-seccion h2 { margin: 0; font: 700 22px/28px var(--font-sans); }
+.d-seccion a { color: var(--acento); font: 400 17px/22px var(--font-sans); text-decoration: none; }
+.d-lista { margin: 0 var(--space-4); padding: 0; list-style: none; overflow: hidden; }
+.d-fila { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; padding: var(--space-3) var(--space-4); position: relative; }
+.d-fila + .d-fila::before { content: ""; position: absolute; top: 0; left: 58px; right: 0; height: 0.5px; background: var(--separador); }
+.d-fila .d-cuadro { flex: none; width: 30px; height: 30px; border-radius: var(--radius-s); display: grid; place-items: center; color: #fff; background: linear-gradient(150deg, var(--acento-hi), var(--acento-lo)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+.d-fila .d-cuadro svg { width: 18px; height: 18px; }
+.d-fila .d-texto { flex: 1; min-width: 0; }
+.d-fila .d-texto strong { display: block; font: 400 17px/22px var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.d-fila .d-texto span { display: block; font: 400 15px/20px var(--font-sans); color: var(--tinta-2); }
+.d-fila .d-valor { font: 600 17px/22px var(--font-rounded); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.d-valor--positivo { color: var(--positivo); }
+.d-valor--negativo { color: var(--negativo); }
+
+/* ---------- Control segmentado ---------- */
+.d-segmentos { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--radius-capsula); background: var(--relleno); }
+.d-segmentos button { appearance: none; border: 0; cursor: pointer; padding: 7px 16px; border-radius: var(--radius-capsula); background: transparent; color: var(--tinta); font: 600 13px/18px var(--font-sans); }
+.d-segmentos button[aria-pressed="true"] { background: var(--superficie); box-shadow: 0 0 0 .5px var(--vidrio-borde), 0 3px 8px rgba(10,18,40,.12), inset 0 1px 0 var(--vidrio-brillo); }
+
+/* ---------- Barra de pestañas flotante ---------- */
+.d-barra-pie { position: sticky; bottom: 0; display: flex; gap: var(--space-2); align-items: center; padding: var(--space-3) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom)); }
+.d-barra {
+  flex: 1; display: flex; padding: 4px; border-radius: var(--radius-capsula);
+  background: var(--material, var(--vidrio)); box-shadow: var(--sombra-flotante);
+  -webkit-backdrop-filter: blur(var(--desenfoque-vidrio)) saturate(var(--saturacion-vidrio)); backdrop-filter: blur(var(--desenfoque-vidrio)) saturate(var(--saturacion-vidrio));
+}
+.d-barra button { appearance: none; border: 0; cursor: pointer; flex: 1; display: grid; justify-items: center; gap: 1px; padding: 6px 0 5px; border-radius: var(--radius-capsula); background: transparent; color: var(--tinta); font: 600 10px/12px var(--font-sans); }
+.d-barra button svg { width: 24px; height: 24px; }
+.d-barra button[aria-current="page"] { color: var(--acento); background: var(--relleno); box-shadow: inset 0 1px 0 var(--vidrio-brillo); }
+.d-barra-pie .d-boton-circular { width: 56px; height: 56px; box-shadow: var(--sombra-flotante); }
+
+/* ---------- Anillo de ciclo (gas, filtro, cepillos, cápsula) ---------- */
+.d-anillo { --avance: .6; --color: var(--acento); width: 64px; height: 64px; position: relative; display: grid; place-items: center; }
+.d-anillo svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.d-anillo .d-pista { stroke: var(--relleno); }
+.d-anillo .d-arco { stroke: var(--color); stroke-linecap: round; stroke-dasharray: calc(var(--avance) * 163.4) 163.4; }
+.d-anillo b { font: 600 17px/20px var(--font-rounded); }
+.d-anillo--aviso { --color: var(--aviso-relleno); }
+.d-anillo--vencido { --color: var(--negativo); }
+
+/* ---------- Chips y avisos ---------- */
+.d-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-capsula); font: 600 12px/16px var(--font-sans); background: var(--relleno); color: var(--tinta-2); }
+.d-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.d-chip--aviso { color: var(--aviso); }
+.d-chip--negativo { color: var(--negativo); }
+.d-chip--positivo { color: var(--positivo); }
+.d-aviso { display: flex; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); border-radius: var(--radius-tarjeta); box-shadow: var(--sombra-flotante);
+  background: var(--material, var(--vidrio)); -webkit-backdrop-filter: blur(var(--desenfoque-vidrio)) saturate(var(--saturacion-vidrio)); backdrop-filter: blur(var(--desenfoque-vidrio)) saturate(var(--saturacion-vidrio)); }
+.d-aviso .d-punto { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--aviso-relleno); box-shadow: 0 0 0 4px color-mix(in srgb, var(--aviso-relleno) 25%, transparent); }
+.d-aviso strong { display: block; font: 600 15px/20px var(--font-sans); }
+.d-aviso span { display: block; font: 400 13px/18px var(--font-sans); color: var(--tinta-2); }
+
+/* ---------- Movimiento ---------- */
+@media (prefers-reduced-motion: reduce) { .d-boton { transition: none; } }
+/*D27:COMP:END*/
+/*APP:START*/
+/* Regalos: personas, fechas y ajustes. Los componentes d-* son del sistema Domésticas 27 (diseno27/ del repositorio
+   casa); aquí van solo las piezas propias (c-*), las mismas de Casa más las de regalos (personas, fotos y fechas). */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; touch-action: pan-x pan-y; background: var(--fondo); }
+body { margin: 0; min-height: 100vh; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+.d-app { min-height: 100vh; }
+.d-cabecera { padding-top: calc(env(safe-area-inset-top) + 14px); }
+.d-cabecera > div:first-child { min-width: 0; }
+.d-cabecera h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-contenido { padding-bottom: calc(130px + env(safe-area-inset-bottom)); }
+
+/* Barra superior compacta: aparece al desplazar, como en iOS 27 */
+.c-barra-sup { position: fixed; top: 0; left: 0; right: 0; z-index: 20; padding: calc(env(safe-area-inset-top) + 11px) 16px 11px; text-align: center;
+  font: 600 17px/22px var(--font-sans); background: var(--material, var(--vidrio)); box-shadow: 0 .5px 0 var(--separador);
+  -webkit-backdrop-filter: blur(var(--desenfoque-barra)) saturate(var(--saturacion-vidrio)); backdrop-filter: blur(var(--desenfoque-barra)) saturate(var(--saturacion-vidrio));
+  opacity: 0; pointer-events: none; transition: opacity .2s; }
+.c-barra-sup.ver { opacity: 1; }
+
+/* Barra de pestañas fija */
+.c-pie { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; }
+.c-desvanecer { position: fixed; left: 0; right: 0; bottom: 0; height: calc(120px + env(safe-area-inset-bottom)); z-index: 14; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--fondo) 62%); }
+.c-pie .d-barra-pie { position: static; }
+
+/* Volver (vista de una persona) */
+.c-volver { appearance: none; border: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; margin: 0 0 2px -6px; padding: 2px 6px 2px 0;
+  color: var(--acento); font: 400 17px/22px var(--font-sans); }
+.c-volver svg { width: 22px; height: 22px; }
+
+/* Texto suelto */
+.c-texto { margin: 12px 20px 0; font: 400 15px/21px var(--font-sans); color: var(--tinta-2); }
+.c-texto b { color: var(--tinta); font-weight: 600; }
+.c-nota { margin: 8px 20px 0; font: 400 13px/18px var(--font-sans); color: var(--tinta-2); }
+.c-nota a { color: var(--acento); text-decoration: none; }
+.c-estado { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 22px 16px 0; font: 400 13px/18px var(--font-sans); color: var(--tinta-2); text-align: center; }
+.c-estado .c-punto { width: 8px; height: 8px; }
+.c-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 16px 0; }
+.c-acciones .d-boton { flex: 1 1 140px; padding: 0 16px; }
+.d-heroe { margin: 8px 16px 0; }
+.d-heroe .c-cifra-chica { font-size: 34px; line-height: 40px; }
+.d-heroe .d-pie > div { min-width: 0; }
+.c-anios { display: flex; justify-content: center; margin: 14px 16px 0; }
+.c-anios .d-segmentos button { padding: 7px 14px; font-variant-numeric: tabular-nums; }
+.c-filtros { display: flex; margin: 18px 16px 0; }
+.c-filtros .d-segmentos { flex: 1; }
+.c-filtros .d-segmentos button { flex: 1; }
+
+/* Puntos de estado */
+.c-punto { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--acento); }
+.c-punto--neg { background: var(--negativo); }
+.c-punto--aviso { background: var(--aviso-relleno); }
+
+/* Filas que son botones */
+.d-lista > li { list-style: none; position: relative; }
+.d-lista > li + li::before { content: ""; position: absolute; top: 0; left: 58px; right: 0; height: .5px; background: var(--separador); z-index: 1; }
+.d-lista > li > .d-fila::before { display: none; }
+.c-lista-regalos > li + li::before { left: 80px; }
+.c-fila { appearance: none; border: 0; background: transparent; width: 100%; text-align: left; cursor: pointer; color: inherit; }
+.c-fila:active { background: var(--relleno); }
+.d-fila .c-chev { flex: none; color: var(--tinta-3); width: 18px; height: 18px; }
+.d-fila .d-valor small { font: 400 13px/18px var(--font-sans); color: var(--tinta-2); display: block; text-align: right; }
+.d-fila .d-texto strong.c-dos-lineas { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.c-fila-punto { width: 30px; display: grid; place-items: center; flex: none; }
+.c-mini { appearance: none; border: 0; cursor: pointer; flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border-radius: var(--radius-capsula);
+  background: var(--acento-relleno); color: var(--acento-sobre); font: 600 15px/20px var(--font-sans); }
+.c-mini svg { width: 17px; height: 17px; }
+.c-mini--discreto { background: var(--relleno); color: var(--acento); }
+.c-mini:disabled { opacity: .5; cursor: default; }
+
+/* Personas (pantalla principal) */
+.c-personas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 16px; }
+.c-persona { appearance: none; border: 0; text-align: left; cursor: pointer; padding: 14px; display: flex; flex-direction: column; gap: 8px; color: var(--tinta); min-width: 0; }
+.c-persona:active { transform: scale(.98); }
+.c-persona .c-arriba { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.c-persona .c-nombre { font: 600 17px/22px var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-persona .c-cifra { font: 600 22px/28px var(--font-rounded); font-variant-numeric: tabular-nums; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-persona .c-detalle { font: 400 14px/19px var(--font-sans); color: var(--tinta-2); }
+.c-persona .c-detalle--aviso { color: var(--aviso); }
+.c-persona .c-detalle--neg { color: var(--negativo); }
+.c-avatar { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: var(--acento-sobre);
+  background: linear-gradient(150deg, var(--acento-hi), var(--acento-lo)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); font: 700 17px/1 var(--font-rounded); }
+.c-avatar svg { width: 20px; height: 20px; }
+.c-avatar--yo { background: linear-gradient(150deg, var(--acento-lo), var(--acento-hi)); }
+.c-mini-barra { display: block; height: 5px; border-radius: 3px; background: var(--relleno); overflow: hidden; }
+.c-mini-barra i { display: block; height: 100%; border-radius: 3px; background: var(--acento); }
+.c-mini-barra--aviso i { background: var(--aviso-relleno); }
+.c-mini-barra--neg i { background: var(--negativo); }
+
+/* Regalos en listas: miniatura con la foto */
+.c-miniatura { position: relative; flex: none; width: 52px; height: 52px; border-radius: 13px; overflow: hidden; display: grid; place-items: center;
+  background: var(--relleno); color: var(--tinta-3); }
+.c-miniatura svg { width: 24px; height: 24px; }
+.c-miniatura img, .c-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.c-foto img { object-fit: contain; }
+img:not([src]) { visibility: hidden; }
+.c-regalo .d-texto span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-regalo .d-valor { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
+.c-regalo .d-valor .d-chip { font-size: 11px; padding: 2px 8px; }
+.d-chip--acento { color: var(--acento); }
+.d-chip--sin-punto::before { display: none; }
+
+/* Ocasiones de una persona */
+.c-ocasion .d-texto .c-mini-barra { margin-top: 7px; }
+
+/* Fechas */
+.c-dia { flex: none; width: 46px; height: 50px; border-radius: 13px; display: grid; place-content: center; text-align: center; background: var(--relleno); }
+.c-dia b { display: block; font: 700 20px/22px var(--font-rounded); font-variant-numeric: tabular-nums; }
+.c-dia small { display: block; font: 600 12px/14px var(--font-sans); color: var(--acento); }
+.c-dia--aviso small { color: var(--aviso); }
+.c-dia--neg small { color: var(--negativo); }
+
+/* Hojas */
+.c-fondo-hoja { position: fixed; inset: 0; z-index: 40; background: rgba(5, 8, 15, .38); opacity: 0; transition: opacity .25s; }
+.c-fondo-hoja.abierta { opacity: 1; }
+.c-hoja { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; max-height: 92vh; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  border-radius: 32px 32px 0 0; padding: 6px 20px calc(24px + env(safe-area-inset-bottom));
+  background: var(--vidrio-tintado); box-shadow: var(--sombra-flotante);
+  -webkit-backdrop-filter: blur(var(--desenfoque-vidrio)) saturate(var(--saturacion-vidrio)); backdrop-filter: blur(var(--desenfoque-vidrio)) saturate(var(--saturacion-vidrio));
+  transform: translateY(105%); transition: transform .38s cubic-bezier(.2, .9, .25, 1.06); }
+.c-hoja.abierta { transform: none; }
+.c-hoja::before { content: ""; display: block; width: 38px; height: 5px; border-radius: 3px; margin: 4px auto 6px; background: var(--tinta-3); opacity: .5; }
+.c-hoja h2 { margin: 10px 0 4px; font: 700 22px/28px var(--font-sans); }
+.c-hoja h3 { margin: 20px 0 4px; font: 600 17px/22px var(--font-sans); }
+.c-hoja p { margin: 6px 0; font: 400 15px/21px var(--font-sans); color: var(--tinta-2); }
+.c-hoja p b { color: var(--tinta); }
+.c-hoja .c-pila { display: grid; gap: 10px; margin-top: 18px; }
+.c-hoja .d-boton { width: 100%; text-decoration: none; }
+.c-hoja .d-lista { margin: 12px 0 0; }
+.c-peligro { color: var(--negativo) !important; }
+.c-boton-peligro { background: transparent; color: var(--negativo); box-shadow: none; }
+
+/* Foto en las hojas */
+.c-foto { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; max-height: 300px; margin-top: 12px; border-radius: 22px; overflow: hidden;
+  background: var(--relleno); color: var(--tinta-3); }
+.c-foto svg { width: 44px; height: 44px; }
+.c-foto-acc { display: flex; gap: 8px; margin-top: 10px; }
+.c-oculto { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.c-precio-detalle { margin-top: 10px; font: 700 30px/36px var(--font-rounded); font-variant-numeric: tabular-nums; letter-spacing: -0.3px; }
+.c-chips-detalle { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.c-hoja p.c-nota-detalle { white-space: pre-wrap; color: var(--tinta); padding: 12px 14px; border-radius: 14px; background: var(--relleno); margin-top: 14px; }
+
+/* Campos */
+.c-campo { display: block; margin: 14px 0 0; }
+.c-campo > span, .c-campo > legend { display: block; margin: 0 0 6px 4px; padding: 0; font: 600 13px/18px var(--font-sans); color: var(--tinta-2); }
+fieldset.c-campo { border: 0; padding: 0; min-width: 0; }
+.c-campo input[type="date"], .c-campo input[type="text"], .c-campo input[type="url"], .c-campo input[type="number"], .c-campo textarea, .c-campo select {
+  display: block; width: 100%; min-height: 50px; border: 0; border-radius: 14px; background: var(--relleno); color: var(--tinta);
+  font: 400 17px/22px var(--font-sans); padding: 13px 14px; -webkit-appearance: none; appearance: none; text-align: left; }
+.c-campo textarea { min-height: 96px; resize: vertical; }
+.c-campo textarea.c-codigo-texto { min-height: 110px; font: 400 13px/18px ui-monospace, Menlo, monospace; }
+.c-campo input:focus, .c-campo textarea:focus, .c-campo select:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+.c-codigo { text-transform: uppercase; letter-spacing: 3px; font-family: var(--font-rounded) !important; font-size: 22px !important; text-align: center !important; }
+.c-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.c-chips input { position: absolute; opacity: 0; pointer-events: none; }
+.c-chips label { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: var(--radius-capsula); background: var(--relleno); font: 600 15px/20px var(--font-sans); cursor: pointer; }
+.c-chips input:checked + label { background: var(--acento-relleno); color: var(--acento-sobre); }
+.c-chips input:focus-visible + label { outline: 2px solid var(--acento); outline-offset: 2px; }
+.c-interruptor { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--relleno); font: 400 17px/22px var(--font-sans); }
+.c-interruptor small { display: block; font: 400 13px/18px var(--font-sans); color: var(--tinta-2); }
+.c-interruptor input { width: 24px; height: 24px; accent-color: var(--acento-relleno); flex: none; }
+.c-error { margin: 10px 4px 0; font: 600 15px/20px var(--font-sans); color: var(--negativo); }
+.c-prefijo { position: relative; }
+.c-prefijo b { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--tinta-2); font-weight: 600; pointer-events: none; }
+.c-prefijo input { padding-left: 30px !important; }
+.c-linea { display: flex; gap: 8px; align-items: center; }
+.c-linea input { flex: 1; min-width: 0; }
+.c-linea .c-mini { min-height: 50px; padding: 0 16px; border-radius: 14px; }
+.c-hoja p.c-nota-campo { margin: 6px 4px 0; font: 400 13px/18px var(--font-sans); }
+.c-nota-campo--error { color: var(--negativo) !important; }
+.c-dos-campos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px; }
+.c-tres-campos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.c-tres-campos select:last-child { grid-column: 1 / -1; }
+.c-campo select { background-image: linear-gradient(45deg, transparent 50%, var(--tinta-2) 50%), linear-gradient(135deg, var(--tinta-2) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 22px, calc(100% - 13px) 22px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 30px; }
+.c-presupuestos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
+
+/* Aviso flotante */
+.c-toast { position: fixed; left: 16px; right: 16px; top: calc(env(safe-area-inset-top) + 10px); z-index: 60; transform: translateY(-160%); transition: transform .35s cubic-bezier(.2, .9, .25, 1.06); }
+.c-toast.ver { transform: none; }
+.c-toast.d-aviso { background: var(--vidrio-tintado); }
+.c-toast .d-punto { background: var(--positivo); box-shadow: 0 0 0 4px color-mix(in srgb, var(--positivo) 22%, transparent); }
+.c-toast--error .d-punto { background: var(--aviso-relleno); box-shadow: 0 0 0 4px color-mix(in srgb, var(--aviso-relleno) 25%, transparent); }
+
+/* Ajustes */
+.c-ajuste-seg { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.c-pasos { margin: 10px 20px 0; padding-left: 20px; font: 400 15px/21px var(--font-sans); color: var(--tinta-2); }
+.c-pasos li { margin-top: 6px; }
+.c-pasos b { color: var(--tinta); }
+.c-pasos a { color: var(--acento); text-decoration: none; }
+.c-tarjeta { margin: 0 16px; padding: 4px 16px 16px; }
+.c-tarjeta .c-campo:first-child { margin-top: 12px; }
+.c-enlace { margin: 10px 20px 0; font: 400 13px/18px ui-monospace, Menlo, monospace; color: var(--tinta-2); word-break: break-all; }
+
+@media (prefers-reduced-motion: reduce) {
+  .c-hoja, .c-fondo-hoja, .c-toast, .c-barra-sup { transition: none; }
+}
+/*APP:END*/
+/*D27:SKINS:START*/
+/* Domésticas 27 — skins. Un skin cambia solo el aspecto: se elige en Ajustes → Apariencia y queda en <html data-skin="…">.
+   Sin data-skin (o «vidrio») la app se ve con el diseño de vidrio de siempre. Este bloque va al final del CSS de cada
+   app (después de APP), para poder ajustar también las piezas propias (c-*). Las reglas de cada skin empiezan con
+   [data-skin="…"], así que no tocan el diseño por omisión. Para agregar un skin: sus variables, sus ajustes de
+   componentes y una opción más en Ajustes de cada app. */
+
+/* ===================== Tinta electrónica ===================== */
+/* Como un lector de libros electrónicos (Kindle): papel gris cálido, tinta negra, letra con serifa, líneas finas en vez
+   de vidrio y sombras, sin colores ni degradados y sin animaciones. En oscuro, letra clara sobre negro. */
+html[data-skin="tinta"] {
+  --fondo: #efede6; --superficie: #f7f6f1; --superficie-2: #e8e6df;
+  --vidrio: #f7f6f1; --vidrio-tintado: #f7f6f1; --vidrio-brillo: transparent; --vidrio-borde: #1a1a1a;
+  --tinta: #161616; --tinta-2: #4c4b48; --tinta-3: #7b7974; --separador: #c4c0b6; --relleno: rgba(22, 22, 22, .07);
+  --linea: #9d9990; --papel-velo: rgba(22, 22, 22, .18);
+  --finanzas-texto: var(--tinta); --finanzas-relleno: var(--tinta); --finanzas-sobre: var(--superficie); --finanzas-hi: var(--tinta); --finanzas-lo: var(--tinta); --finanzas-brillo: transparent;
+  --casa-texto: var(--tinta); --casa-relleno: var(--tinta); --casa-sobre: var(--superficie); --casa-hi: var(--tinta); --casa-lo: var(--tinta); --casa-brillo: transparent;
+  --noche-texto: var(--tinta); --noche-relleno: var(--tinta); --noche-sobre: var(--superficie); --noche-hi: var(--tinta); --noche-lo: var(--tinta); --noche-brillo: transparent;
+  --consulta-texto: var(--tinta); --consulta-relleno: var(--tinta); --consulta-sobre: var(--superficie); --consulta-hi: var(--tinta); --consulta-lo: var(--tinta); --consulta-brillo: transparent;
+  --regalos-texto: var(--tinta); --regalos-relleno: var(--tinta); --regalos-sobre: var(--superficie); --regalos-hi: var(--tinta); --regalos-lo: var(--tinta); --regalos-brillo: transparent;
+  --juegos-texto: var(--tinta); --juegos-relleno: var(--tinta); --juegos-sobre: var(--superficie); --juegos-hi: var(--tinta); --juegos-lo: var(--tinta); --juegos-brillo: transparent;
+  --reloj-rojo: var(--tinta); --positivo: var(--tinta); --negativo: var(--tinta); --aviso: var(--tinta); --aviso-relleno: var(--tinta-3);
+  --sombra-vidrio: 0 0 0 1px var(--linea); --sombra-flotante: 0 0 0 1.5px var(--tinta); --sombra-heroe: 0 0 0 2px var(--tinta);
+  --desenfoque-vidrio: 0px; --desenfoque-barra: 0px; --saturacion-vidrio: 100%;
+  --radius-s: 4px; --radius-m: 6px; --radius-tarjeta: 8px; --radius-heroe: 10px; --radius-capsula: 8px;
+  --font-sans: Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  --font-rounded: var(--font-sans);
+  color-scheme: light;
+}
+html[data-skin="tinta"][data-theme="dark"] {
+  --fondo: #0d0d0c; --superficie: #151514; --superficie-2: #1e1e1c;
+  --vidrio: #151514; --vidrio-tintado: #151514; --vidrio-borde: #ecebe6;
+  --tinta: #ecebe6; --tinta-2: #b3b1ab; --tinta-3: #85837e; --separador: #3d3c39; --relleno: rgba(236, 235, 230, .09);
+  --linea: #5a5955; --papel-velo: rgba(0, 0, 0, .55);
+  color-scheme: dark;
+}
+
+/* Lienzo, vidrio y barras: planos, con una línea fina */
+[data-skin="tinta"] .d-app { background: var(--fondo); -webkit-font-smoothing: auto; }
+[data-skin="tinta"] .d-vidrio::before { display: none; }
+[data-skin="tinta"] .d-vidrio, [data-skin="tinta"] .d-barra, [data-skin="tinta"] .d-aviso, [data-skin="tinta"] .d-boton--vidrio,
+[data-skin="tinta"] .d-boton-circular, [data-skin="tinta"] .d-cabecera--fija, [data-skin="tinta"] .c-barra-sup, [data-skin="tinta"] .c-hoja {
+  -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-skin="tinta"] .d-cabecera--fija, [data-skin="tinta"] .c-barra-sup { background: var(--fondo); box-shadow: 0 1px 0 var(--tinta); }
+[data-skin="tinta"] .d-cabecera h1 { letter-spacing: 0; }
+[data-skin="tinta"] .d-seccion a, [data-skin="tinta"] .c-pasos a { color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Botones: negro lleno o con borde; al tocar se invierten, como en la tinta electrónica */
+[data-skin="tinta"] .d-boton { box-shadow: none; }
+[data-skin="tinta"] .d-boton:active { transform: none; background: var(--fondo); color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
+[data-skin="tinta"] .d-boton--discreto, [data-skin="tinta"] .c-mini--discreto { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+[data-skin="tinta"] .d-boton--discreto:active, [data-skin="tinta"] .c-mini--discreto:active { background: var(--tinta); color: var(--fondo); }
+[data-skin="tinta"] .d-boton--vidrio, [data-skin="tinta"] .d-boton-circular { background: var(--superficie); color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+[data-skin="tinta"] .d-boton-circular--acento { background: var(--tinta); color: var(--fondo); }
+[data-skin="tinta"] .c-boton-peligro { background: transparent; color: var(--tinta); box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
+[data-skin="tinta"] .d-boton:focus-visible, [data-skin="tinta"] .d-boton-circular:focus-visible, [data-skin="tinta"] .d-barra button:focus-visible { outline-color: var(--tinta); }
+
+/* Tarjeta principal: papel con marco grueso */
+[data-skin="tinta"] .d-heroe { color: var(--tinta); background: var(--superficie); }
+[data-skin="tinta"] .d-heroe::after { display: none; }
+[data-skin="tinta"] .d-heroe .d-etiqueta { opacity: 1; color: var(--tinta-2); }
+[data-skin="tinta"] .d-heroe .d-barra-avance { background: transparent; box-shadow: inset 0 0 0 1px var(--tinta); }
+
+/* Listas e iconos: línea de 1 px y cuadros con borde en vez de color */
+[data-skin="tinta"] .d-fila + .d-fila::before, [data-skin="tinta"] .d-lista > li + li::before { height: 1px; }
+[data-skin="tinta"] .d-cuadro, [data-skin="tinta"] .c-cuenta-ico { color: var(--tinta); background: transparent; box-shadow: inset 0 0 0 1.5px var(--tinta); }
+[data-skin="tinta"] .c-fila:active, [data-skin="tinta"] .c-ciclo:active, [data-skin="tinta"] .c-cuenta:active { transform: none; background: var(--relleno); }
+
+/* Control segmentado y pestañas: la opción elegida, en negativo */
+[data-skin="tinta"] .d-segmentos { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tinta); }
+[data-skin="tinta"] .d-segmentos button[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); box-shadow: none; }
+[data-skin="tinta"] .d-barra { background: var(--superficie); }
+[data-skin="tinta"] .d-barra button[aria-current="page"] { background: var(--tinta); color: var(--fondo); box-shadow: none; }
+[data-skin="tinta"] .c-desvanecer { background: linear-gradient(to bottom, transparent, var(--fondo) 45%); }
+
+/* Estados sin color: con forma y peso */
+[data-skin="tinta"] .d-anillo .d-pista { stroke: var(--separador); }
+[data-skin="tinta"] .d-anillo--aviso .d-arco { stroke-linecap: butt; }
+[data-skin="tinta"] .d-chip { background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
+[data-skin="tinta"] .d-chip--negativo { font-weight: 700; }
+[data-skin="tinta"] .d-aviso .d-punto, [data-skin="tinta"] .c-toast .d-punto { background: var(--tinta); box-shadow: none; }
+[data-skin="tinta"] .c-toast--error .d-punto { background: transparent; box-shadow: inset 0 0 0 2px var(--tinta); }
+[data-skin="tinta"] .c-punto { background: var(--tinta); }
+[data-skin="tinta"] .c-punto--aviso { background: transparent; box-shadow: inset 0 0 0 2px var(--tinta); }
+[data-skin="tinta"] .c-punto--neg { box-shadow: 0 0 0 2px var(--fondo), 0 0 0 3.5px var(--tinta); }
+[data-skin="tinta"] .c-detalle--aviso { font-style: italic; }
+[data-skin="tinta"] .c-detalle--neg, [data-skin="tinta"] .c-texto--alerta, [data-skin="tinta"] .c-error, [data-skin="tinta"] .c-hoja p.c-error { font-weight: 700; }
+[data-skin="tinta"] .c-check[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); }
+[data-skin="tinta"] .c-check { border-color: var(--tinta-3); }
+[data-skin="tinta"] .c-insignia, [data-skin="tinta"] .d-fila .d-texto .c-insignia { background: transparent; box-shadow: inset 0 0 0 1px var(--tinta-3); }
+
+/* Hojas y avisos: sin velo de color, con borde */
+[data-skin="tinta"] .c-fondo-hoja { background: var(--papel-velo); }
+[data-skin="tinta"] .c-hoja { background: var(--fondo); border-radius: 14px 14px 0 0; }
+[data-skin="tinta"] .c-hoja::before { background: var(--tinta); opacity: .55; }
+[data-skin="tinta"] .c-toast.d-aviso { background: var(--superficie); }
+
+/* Campos y chips */
+[data-skin="tinta"] .c-campo input[type="date"], [data-skin="tinta"] .c-campo input[type="text"], [data-skin="tinta"] .c-campo input[type="number"],
+[data-skin="tinta"] .c-campo input[type="time"], [data-skin="tinta"] .c-campo textarea, [data-skin="tinta"] .c-campo select, [data-skin="tinta"] .c-interruptor {
+  background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linea); border-radius: var(--radius-m); }
+[data-skin="tinta"] .c-campo input:focus, [data-skin="tinta"] .c-campo textarea:focus { outline-color: var(--tinta); }
+[data-skin="tinta"] .c-chips label { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tinta); }
+[data-skin="tinta"] .c-chips input:checked + label { background: var(--tinta); color: var(--fondo); }
+[data-skin="tinta"] .c-chips input:focus-visible + label { outline-color: var(--tinta); }
+[data-skin="tinta"] .c-barra-cupo { background: transparent; box-shadow: inset 0 0 0 1px var(--tinta-3); }
+
+/* Consulta: filtros, botones de Goodreads, plataformas, cifras y barras de avance, con borde en vez de relleno */
+[data-skin="tinta"] [data-app="consulta"] .c-filtro, [data-skin="tinta"] [data-app="consulta"] .c-libro-acc a, [data-skin="tinta"] [data-app="consulta"] .c-mas {
+  background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+[data-skin="tinta"] [data-app="consulta"] .c-filtro[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); }
+[data-skin="tinta"] [data-app="consulta"] .c-plat, [data-skin="tinta"] [data-app="consulta"] .c-genero, [data-skin="tinta"] [data-app="consulta"] .c-stat,
+[data-skin="tinta"] [data-app="consulta"] .c-resumen-nf div { background: transparent; box-shadow: inset 0 0 0 1px var(--linea); }
+[data-skin="tinta"] [data-app="consulta"] .c-fecha { background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linea); }
+[data-skin="tinta"] [data-app="consulta"] .c-avance, [data-skin="tinta"] [data-app="consulta"] .c-barra { background: transparent; box-shadow: inset 0 0 0 1px var(--tinta-3); }
+
+/* Regalos: avatares, barras de presupuesto, cajas de fecha y fotos, con borde en vez de relleno */
+[data-skin="tinta"] [data-app="regalos"] .c-avatar { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+[data-skin="tinta"] [data-app="regalos"] .c-mini-barra { background: transparent; box-shadow: inset 0 0 0 1px var(--tinta-3); }
+[data-skin="tinta"] [data-app="regalos"] .c-mini-barra i { background: var(--tinta); }
+[data-skin="tinta"] [data-app="regalos"] .c-mini-barra--neg i { background: repeating-linear-gradient(45deg, var(--tinta) 0 3px, transparent 3px 5px); }
+[data-skin="tinta"] [data-app="regalos"] .c-dia, [data-skin="tinta"] [data-app="regalos"] .c-miniatura,
+[data-skin="tinta"] [data-app="regalos"] .c-foto { background: var(--superficie); box-shadow: inset 0 0 0 1px var(--linea); }
+[data-skin="tinta"] [data-app="regalos"] .c-persona:active { transform: none; background: var(--relleno); }
+
+/* Imágenes (portadas, afiches, logos) en escala de grises */
+[data-skin="tinta"] img, [data-skin="tinta"] .c-plogo, [data-skin="tinta"] .c-poster { filter: grayscale(1) contrast(1.06); }
+[data-skin="tinta"][data-theme="dark"] img, [data-skin="tinta"][data-theme="dark"] .c-poster { filter: grayscale(1) brightness(.88); }
+
+/* La tinta electrónica no se anima: los cambios aparecen de una vez */
+[data-skin="tinta"] *, [data-skin="tinta"] *::before, [data-skin="tinta"] *::after { transition: none !important; animation: none !important; }
+[data-skin="tinta"] .c-cargando::before { border: 2px dotted var(--tinta); }
+/*D27:SKINS:END*/
+</style>
+</head>
+<body class="d-app" data-app="regalos">
+<div class="c-barra-sup" id="barraSup" aria-hidden="true"></div>
+<header class="d-cabecera" id="cabecera"></header>
+<main class="c-contenido" id="vista"></main>
+<div class="c-desvanecer" aria-hidden="true"></div>
+<div class="c-pie">
+  <nav class="d-barra-pie" aria-label="Secciones">
+    <div class="d-barra" id="pestanas"></div>
+    <button class="d-boton-circular d-boton-circular--acento" data-a="nuevo" aria-label="Agregar regalo"></button>
+  </nav>
+</div>
+<div class="c-fondo-hoja" id="fondoHoja" data-a="cerrar" hidden></div>
+<div class="c-hoja" id="hoja" role="dialog" aria-modal="true" hidden></div>
+<div class="c-toast d-aviso" id="toast" role="status" aria-live="polite"><span class="d-punto"></span><div><strong id="toastT"></strong><span id="toastS"></span></div></div>
+
+<script type="module">
+import * as C from './calculos.js';
+
+const API = 'https://domesticas-api.vercel.app';
+const ARCHIVO = 'regalos.json';
+const LISTA = 'https://pablocarvallo.github.io/regalos/lista.html';
+const CL = { llave: 'reg27.llave', datos: 'reg27.datos', cola: 'reg27.cola', prefs: 'reg27.prefs', sync: 'reg27.sync', ui: 'reg27.ui', borrar: 'reg27.fotos-borrar' };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cap1 = C.cap1;
+function leerLS(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+function guardarLS(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+/* ---------- Iconos (trazo de 2 px, cuadrícula de 24) ---------- */
+const I = {
+  mas: '<path d="M12 5v14M5 12h14"/>',
+  ayuda: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><path d="M12 17h.01"/>',
+  regalo: '<rect x="3.5" y="8" width="17" height="4.5" rx="1.2"/><path d="M5 12.5v6.8A1.7 1.7 0 0 0 6.7 21h10.6a1.7 1.7 0 0 0 1.7-1.7v-6.8M12 8v13"/><path d="M12 8C10.6 4.6 6.6 4 6.6 6.4 6.6 7.7 8 8 12 8zM12 8c1.4-3.4 5.4-4 5.4-1.6 0 1.3-1.4 1.6-5.4 1.6z"/>',
+  calendario: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  ajustes: '<path d="M19.11 9.96L21.42 10.17L21.42 13.83L19.11 14.04A7.4 7.4 0 0 1 18.47 15.59L19.96 17.37L17.37 19.96L15.59 18.47A7.4 7.4 0 0 1 14.04 19.11L13.83 21.42L10.17 21.42L9.96 19.11A7.4 7.4 0 0 1 8.41 18.47L6.63 19.96L4.04 17.37L5.53 15.59A7.4 7.4 0 0 1 4.89 14.04L2.58 13.83L2.58 10.17L4.89 9.96A7.4 7.4 0 0 1 5.53 8.41L4.04 6.63L6.63 4.04L8.41 5.53A7.4 7.4 0 0 1 9.96 4.89L10.17 2.58L13.83 2.58L14.04 4.89A7.4 7.4 0 0 1 15.59 5.53L17.37 4.04L19.96 6.63L18.47 8.41A7.4 7.4 0 0 1 19.11 9.96Z"/><circle cx="12" cy="12" r="3"/>',
+  persona: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  estrella: '<path d="M12 3.8l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z"/>',
+  foto: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/>',
+  enlace: '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>',
+  compartir: '<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12a1.5 1.5 0 0 0-1.5-1.5H16"/>',
+  lapiz: '<path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 8.5l3 3"/>',
+  etiqueta: '<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.1 6.1a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.5"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  chev: '<path d="M9 5l7 7-7 7"/>',
+  chevIzq: '<path d="M15 5l-7 7 7 7"/>',
+  nube: '<path d="M7 18h10a4 4 0 0 0 .7-7.94A6 6 0 0 0 6.1 9.6 4.2 4.2 0 0 0 7 18z"/>',
+  copiar: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/>',
+  llave: '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>',
+  traer: '<path d="M12 4v13"/><path d="M6.5 11.5 12 17l5.5-5.5"/><path d="M5 20h14"/>',
+  ciclos: '<path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v4h-4"/>',
+  ojo: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  fiesta: '<path d="M4 20l4.5-12.5L16.5 15.5z"/><path d="M13 4.5c.6 1.2.4 2.2-.6 3M17.5 7.5c1.3-.3 2.2.1 2.7 1M15 10.5l4.5-1.5M10.5 7.5 12 3"/>',
+};
+const ico = (n, t = 24, g = 2) => `<svg viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="${g}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+
+/* ---------- Estado ---------- */
+let llave = leerLS(CL.llave, null);          // { llave, nombre, id }
+let srv = leerLS(CL.datos, null);            // copia de lo que hay en GitHub: { contenido, sha, leido }
+let cola = leerLS(CL.cola, []);              // cambios aún sin guardar en GitHub: [{ cambio, mensaje }]
+let fotosBorrar = leerLS(CL.borrar, []);     // ids de fotos que hay que borrar de GitHub
+let prefs = leerLS(CL.prefs, { tema: 'auto', vidrio: 'claro', skin: 'vidrio' });
+if (!prefs.skin) prefs.skin = 'vidrio';
+let sync = leerLS(CL.sync, { at: 0 });
+let ui = Object.assign({ tab: 'inicio', persona: null, filtro: 'ideas', anio: null }, leerLS(CL.ui, {}));
+let hoja = null;                             // { tipo, … }
+
+function hoy() { return C.diaDe(new Date()); }
+const anioActual = () => +hoy().slice(0, 4);
+const anioVista = () => ui.anio || anioActual();
+function datos() {
+  let d = C.normalizar(srv && srv.contenido);
+  for (const p of cola) d = C.aplicar(d, p.cambio);
+  return d;
+}
+const guardarUI = () => guardarLS(CL.ui, ui);
+
+/* ---------- Guardado en GitHub a través de domesticas-api ---------- */
+async function api(metodo, ruta, cuerpo) {
+  const r = await fetch(API + ruta, {
+    method: metodo, cache: 'no-store',
+    headers: Object.assign({ Authorization: 'Bearer ' + llave.llave }, cuerpo ? { 'Content-Type': 'application/json' } : {}),
+    body: cuerpo ? JSON.stringify(cuerpo) : undefined,
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(d.error || 'Error ' + r.status); e.status = r.status; throw e; }
+  return d;
+}
+async function leerServidor() {
+  const d = await api('GET', '/api/datos?archivo=' + ARCHIVO);
+  srv = { contenido: C.normalizar(d.contenido), sha: d.sha || null, leido: Date.now() };
+  guardarLS(CL.datos, srv);
+}
+function hacer(cambio, mensaje) {
+  cambio.id = cambio.id || C.nuevoId('k');
+  try { C.aplicar(datos(), cambio); } catch (e) { avisar('No se pudo guardar', e.message); return false; }
+  cola.push({ cambio, mensaje });
+  guardarLS(CL.cola, cola);
+  render();
+  sincronizar(false);
+  return true;
+}
+let enCurso = null, otraVez = false;
+function sincronizar(releer) {
+  if (!llave) return Promise.resolve();
+  if (enCurso) { otraVez = true; return enCurso; }
+  enCurso = (async () => {
+    try {
+      await subirFotos();
+      if (releer || !srv || !srv.sha) await leerServidor();
+      for (let intento = 0; cola.length && intento < 4; intento++) {
+        const lote = cola.slice();
+        let d = srv.contenido;
+        lote.forEach((p) => { d = C.aplicar(d, p.cambio); });
+        const quitar = () => { const ids = lote.map((p) => p.cambio.id); cola = cola.filter((p) => !ids.includes(p.cambio.id)); guardarLS(CL.cola, cola); };
+        if (JSON.stringify(d) === JSON.stringify(srv.contenido)) { quitar(); continue; }   // ya estaban guardados
+        const mensaje = lote.length === 1 ? lote[0].mensaje : lote.length + ' cambios: ' + lote.map((p) => p.mensaje).join('; ');
+        try {
+          const r = await api('PUT', '/api/datos?archivo=' + ARCHIVO, { contenido: d, sha: srv.sha, mensaje: 'Regalos · ' + mensaje });
+          srv = { contenido: d, sha: r.sha, leido: Date.now() };
+          guardarLS(CL.datos, srv);
+          quitar();
+        } catch (e) {
+          if (e.status === 409) { await leerServidor(); continue; }   // otro dispositivo guardó antes
+          throw e;
+        }
+      }
+      await borrarFotosPendientes();
+      sync = { at: Date.now() };
+    } catch (e) {
+      sync = { at: sync.at || 0, error: e.status === 401 ? 'La llave de este iPhone ya no es válida. Conéctalo de nuevo en Ajustes.' : e.status ? e.message : 'Sin conexión', status: e.status || 0, intento: Date.now() };
+    } finally {
+      guardarLS(CL.sync, sync);
+      enCurso = null;
+      render();
+      if (otraVez) { otraVez = false; sincronizar(false); }
+    }
+  })();
+  return enCurso;
+}
+function releerSiHaceFalta() {
+  const viejo = !srv || Date.now() - (srv.leido || 0) > 30000;
+  if (llave && (viejo || cola.length)) sincronizar(viejo);
+}
+
+/* ---------- Fotos: en el iPhone (IndexedDB) y en GitHub, una por archivo ---------- */
+const FOTOS = (() => {
+  let db = null;
+  const abrir = () => db || (db = new Promise((res, rej) => {
+    const r = indexedDB.open('regalos27', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('fotos', { keyPath: 'id' });
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+  const tx = async (modo, fn) => {
+    const d = await abrir();
+    return new Promise((res, rej) => { const t = d.transaction('fotos', modo), r = fn(t.objectStore('fotos')); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); });
+  };
+  return {
+    leer: (id) => tx('readonly', (s) => s.get(id)).catch(() => null),
+    guardar: (f) => tx('readwrite', (s) => s.put(f)),
+    borrar: (id) => tx('readwrite', (s) => s.delete(id)).catch(() => {}),
+    todas: () => tx('readonly', (s) => s.getAll()).catch(() => []),
+  };
+})();
+const enMemoria = new Map(), pidiendo = new Map();
+const urlFoto = (f) => 'data:' + f.tipo + ';base64,' + f.datos;
+function obtenerFoto(id) {
+  if (enMemoria.has(id)) return Promise.resolve(enMemoria.get(id));
+  if (pidiendo.has(id)) return pidiendo.get(id);
+  const p = (async () => {
+    let f = await FOTOS.leer(id);
+    if (!f && llave) {
+      try {
+        const r = await api('GET', '/api/datos?archivo=regalos/fotos/' + id + '.json');
+        if (r.contenido && r.contenido.datos) { f = { id, tipo: r.contenido.tipo, datos: r.contenido.datos, subida: true }; FOTOS.guardar(f).catch(() => {}); }
+      } catch (e) {}
+    }
+    const u = f ? urlFoto(f) : null;
+    if (u) enMemoria.set(id, u);
+    pidiendo.delete(id);
+    return u;
+  })();
+  pidiendo.set(id, p);
+  return p;
+}
+// Pone la foto en cada <img data-foto="…"> que aún no la tiene
+function cargarFotos(raiz) {
+  (raiz || document).querySelectorAll('img[data-foto]:not([src])').forEach((img) => {
+    const id = img.dataset.foto;
+    const u = enMemoria.get(id);
+    if (u) { img.src = u; return; }
+    obtenerFoto(id).then((url) => { if (url) document.querySelectorAll('img[data-foto="' + id + '"]:not([src])').forEach((x) => { x.src = url; }); });
+  });
+}
+async function subirFotos() {
+  for (const f of (await FOTOS.todas()).filter((x) => !x.subida)) {
+    try {
+      await api('PUT', '/api/datos?archivo=regalos/fotos/' + f.id + '.json', { contenido: { tipo: f.tipo, datos: f.datos } });
+      await FOTOS.guardar(Object.assign({}, f, { subida: true }));
+    } catch (e) {
+      if (e.status === 400 || e.status === 413) { await FOTOS.guardar(Object.assign({}, f, { subida: true, rechazada: e.message })); avisar('Una foto no se pudo guardar en GitHub', e.message, true); continue; }
+      throw e;
+    }
+  }
+}
+async function borrarFotosPendientes() {
+  for (const id of fotosBorrar.slice()) {
+    await api('DELETE', '/api/datos?archivo=regalos/fotos/' + id + '.json');
+    fotosBorrar = fotosBorrar.filter((x) => x !== id); guardarLS(CL.borrar, fotosBorrar);
+  }
+}
+function quitarFoto(id) {
+  if (!id) return;
+  enMemoria.delete(id);
+  FOTOS.borrar(id);
+  if (!fotosBorrar.includes(id)) { fotosBorrar.push(id); guardarLS(CL.borrar, fotosBorrar); }
+}
+// Achica la foto (lado mayor de 1000 px o menos) y la deja en JPEG sobre fondo blanco, para que pese poco
+async function comprimir(origen) {
+  const url = typeof origen === 'string' ? origen : URL.createObjectURL(origen);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('No se pudo leer la imagen')); i.src = url; });
+    let datos = '';
+    for (const [max, q] of [[1000, 0.8], [800, 0.72], [640, 0.62]]) {
+      const k = Math.min(1, max / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+      const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+      datos = c.toDataURL('image/jpeg', q).split(',')[1];
+      if (datos.length < 420000) break;
+    }
+    return { tipo: 'image/jpeg', datos };
+  } finally { if (typeof origen !== 'string') URL.revokeObjectURL(url); }
+}
+
+/* ---------- Textos ---------- */
+function hace(ms) {
+  const s = Math.round((Date.now() - ms) / 1000);
+  if (s < 60) return 'recién';
+  if (s < 3600) return 'hace ' + Math.round(s / 60) + ' min';
+  if (s < 86400) return 'hace ' + Math.round(s / 3600) + ' h';
+  return 'el ' + C.fechaCorta(C.diaDe(new Date(ms)));
+}
+const enDias = (n) => (n === 0 ? 'hoy' : n === 1 ? 'mañana' : 'en ' + n + ' días');
+const nombres = (D, ids) => { const n = ids.map((id) => (C.persona(D, id) || {}).nombre || '?'); return n.length > 1 ? n.slice(0, -1).join(', ') + ' y ' + n[n.length - 1] : n[0] || ''; };
+const nombrePara = (D, id) => { const p = C.persona(D, id); return !p ? '' : p.tipo === 'yo' ? 'Para mí' : 'Para ' + p.nombre; };
+const ordenPersonas = (D) => C.visibles(D).slice().sort((a, b) => (a.tipo === 'yo') - (b.tipo === 'yo'));
+function estadoSync() {
+  let punto = '', txt;
+  if (!llave) { punto = 'aviso'; txt = 'Sin conectar: los regalos quedan solo en este iPhone. Conéctalo en Ajustes.'; }
+  else if (sync.error) { punto = sync.status === 401 ? 'neg' : 'aviso'; txt = sync.error + (cola.length ? ' · ' + cola.length + ' ' + C.plural(cola.length, 'cambio', 'cambios') + ' por guardar' : ''); }
+  else if (cola.length) txt = 'Guardando ' + cola.length + ' ' + C.plural(cola.length, 'cambio', 'cambios') + '…';
+  else txt = 'Guardado en GitHub' + (sync.at ? ' · ' + hace(sync.at) : '');
+  return `<p class="c-estado"><span class="c-punto${punto ? ' c-punto--' + punto : ''}"></span>${esc(txt)}</p>`;
+}
+
+/* ---------- Piezas ---------- */
+function fila({ icono, titulo, sub, valor, a, attrs = '', punto, chev, extra = '', izq = '' }) {
+  const cuadro = izq || (punto ? `<span class="c-fila-punto"><span class="c-punto${punto === 'neg' ? ' c-punto--neg' : punto === 'aviso' ? ' c-punto--aviso' : ''}"></span></span>` : icono ? `<span class="d-cuadro">${ico(icono, 18)}</span>` : '');
+  const cuerpo = `${cuadro}<span class="d-texto"><strong>${titulo}</strong>${sub ? `<span>${sub}</span>` : ''}${extra}</span>${valor != null ? `<span class="d-valor">${valor}</span>` : ''}${chev ? `<span class="c-chev">${ico('chev', 18)}</span>` : ''}`;
+  return a ? `<li><button class="d-fila c-fila" data-a="${a}" ${attrs}>${cuerpo}</button></li>` : `<li class="d-fila">${cuerpo}</li>`;
+}
+function heroe(etiqueta, cifra, pie, avance, chica) {
+  return `<section class="d-heroe"><span class="d-etiqueta">${etiqueta}</span><span class="d-cifra-grande${chica ? ' c-cifra-chica' : ''}">${cifra}</span>` +
+    (avance != null ? `<div class="d-barra-avance"><i style="width:${Math.round(Math.max(0, Math.min(1, avance)) * 100)}%"></i></div>` : '') +
+    (pie && pie.length ? `<div class="d-pie">${pie.map(([t, b]) => `<div>${t}<b>${b}</b></div>`).join('')}</div>` : '') + '</section>';
+}
+const seccion = (t, enlace) => `<div class="d-seccion"><h2>${t}</h2>${enlace || ''}</div>`;
+const miniBarra = (avance, tono) => `<span class="c-mini-barra${tono ? ' c-mini-barra--' + tono : ''}"><i style="width:${Math.round(Math.max(0.02, Math.min(1, avance)) * 100)}%"></i></span>`;
+function avatar(p) {
+  if (p.tipo === 'yo') return `<span class="c-avatar c-avatar--yo">${ico('estrella', 20)}</span>`;
+  return `<span class="c-avatar">${esc((p.nombre || '?').trim().charAt(0).toUpperCase())}</span>`;
+}
+const miniatura = (r) => `<span class="c-miniatura">${ico('regalo', 24, 1.6)}${r.foto ? `<img data-foto="${esc(r.foto)}" alt="">` : ''}</span>`;
+function chipEstado(r) {
+  if (r.estado === 'comprado') return '<span class="d-chip d-chip--acento">Comprado</span>';
+  if (r.estado === 'entregado') return '<span class="d-chip d-chip--positivo">Entregado</span>';
+  if (r.estado === 'recibido') return '<span class="d-chip d-chip--positivo">Recibido</span>';
+  return '<span class="d-chip">Idea</span>';
+}
+function filaRegalo(D, r, conPersona) {
+  const partes = [];
+  if (conPersona) partes.push(nombrePara(D, r.persona));
+  if (r.tienda) partes.push(esc(r.tienda));
+  const oc = C.nombreOcasion(D, r); if (oc) partes.push(esc(oc));
+  const valor = (r.precio ? C.pesos(r.precio) : '<small>Sin precio</small>') + (r.estado !== 'idea' || conPersona ? chipEstado(r) : '');
+  return `<li><button class="d-fila c-fila c-regalo" data-a="ver" data-id="${esc(r.id)}">${miniatura(r)}<span class="d-texto"><strong class="c-dos-lineas">${esc(r.titulo)}</strong><span>${partes.join(' · ') || '&nbsp;'}</span></span><span class="d-valor">${valor}</span></button></li>`;
+}
+const listaRegalos = (D, rs, conPersona) => '<ul class="d-lista d-vidrio c-lista-regalos">' + rs.map((r) => filaRegalo(D, r, conPersona)).join('') + '</ul>';
+function selectorAnios(D) {
+  const xs = C.anios(D, hoy()).slice(0, 4), a = anioVista();
+  if (!xs.includes(a)) xs.push(a);
+  if (xs.length < 2) return '';
+  xs.sort((x, y) => x - y);
+  return `<div class="c-anios"><div class="d-segmentos" role="group" aria-label="Año">${xs.map((y) => `<button data-a="anio" data-v="${y}" aria-pressed="${y === a}">${y}</button>`).join('')}</div></div>`;
+}
+
+/* ---------- Inicio ---------- */
+function vistaInicio() {
+  if (ui.persona && C.persona(datos(), ui.persona)) return vistaPersona();
+  const D = datos(), h = hoy(), a = anioVista();
+  const t = C.totalAnio(D, a);
+  let html = heroe('Gastado en regalos · ' + a, C.pesos(t.total), [['Compras', t.compras], ['Por entregar', t.porEntregar], ['Ideas', t.ideas]]);
+  html += selectorAnios(D);
+  // Avisos: fechas a 14 días o menos sin regalo comprado para alguien
+  const av = C.avisos(D, h);
+  if (av.length) {
+    html += seccion('Pronto') + '<ul class="d-lista d-vidrio">' + av.map((e) => fila({ punto: e.tono, titulo: esc(e.titulo) + ' ' + enDias(e.faltan), sub: 'Falta regalo para ' + esc(nombres(D, e.faltaPara)), a: 'evento', attrs: `data-c="${esc(e.clave)}"`, chev: true })).join('') + '</ul>';
+  }
+  // Personas
+  html += seccion('Personas') + '<div class="c-personas">' + ordenPersonas(D).map((p) => tarjetaPersona(D, p, a, h)).join('') + '</div>';
+  // Por entregar
+  const pe = C.porEntregar(D);
+  if (pe.length) html += seccion('Por entregar') + listaRegalos(D, pe, true);
+  // Próximas fechas
+  const fs = C.fechasProximas(D, h).slice(0, 3);
+  if (fs.length) html += seccion('Próximas fechas', '<a href="#" data-a="tab" data-t="fechas">Ver todas</a>') + '<ul class="d-lista d-vidrio">' + fs.map((e) => filaFecha(D, e)).join('') + '</ul>';
+  else html += seccion('Próximas fechas') + '<p class="c-texto" style="margin-top:0">Agrega los cumpleaños en <a href="#" data-a="tab" data-t="ajustes" style="color:var(--acento);text-decoration:none">Ajustes → Personas</a> para ver cuánto falta.</p>';
+  html += estadoSync();
+  return html;
+}
+function tarjetaPersona(D, p, a, h) {
+  const g = C.gastoPersona(D, p.id, a);
+  const cumple = C.proximaFecha(C.ocasion(D, 'cumple'), p, h);
+  const faltan = cumple ? C.dias(h, cumple) : null;
+  let cifra, detalle, extra = '', tono = '';
+  if (p.tipo === 'yo') {
+    cifra = g.ideas + ' ' + C.plural(g.ideas, 'idea', 'ideas');
+    detalle = g.recibidos ? g.recibidos + ' ' + C.plural(g.recibidos, 'recibido', 'recibidos') + ' en ' + a : 'Lo que me gustaría';
+  } else {
+    cifra = C.pesos(g.total);
+    detalle = g.compras + ' ' + C.plural(g.compras, 'compra', 'compras') + ' · ' + g.ideas + ' ' + C.plural(g.ideas, 'idea', 'ideas');
+    const b = C.presupuesto(D, p.id, a).anual;
+    if (b) { extra = miniBarra(b.avance, b.tono); tono = b.tono; if (b.tono === 'neg') detalle = 'Excedido en ' + C.pesos(-b.queda); }
+  }
+  const cum = faltan != null && faltan <= 60 ? `<span class="c-detalle${faltan <= 7 && p.tipo !== 'yo' ? ' c-detalle--aviso' : ''}">Cumpleaños ${enDias(faltan)}</span>` : '';
+  return `<button class="d-vidrio c-persona" data-a="persona" data-id="${esc(p.id)}"><span class="c-arriba">${avatar(p)}<span class="c-nombre">${esc(p.nombre)}</span></span>` +
+    `<span class="c-cifra">${cifra}</span>${extra}<span class="c-detalle${tono ? ' c-detalle--' + tono : ''}">${esc(detalle)}</span>${cum}</button>`;
+}
+
+/* ---------- Una persona ---------- */
+function vistaPersona() {
+  const D = datos(), h = hoy(), a = anioVista(), p = C.persona(D, ui.persona);
+  const g = C.gastoPersona(D, p.id, a), yo = p.tipo === 'yo';
+  let html;
+  if (yo) {
+    const cumple = C.proximaFecha(C.ocasion(D, 'cumple'), p, h);
+    html = heroe('Mis ideas de regalo', g.ideas + ' ' + C.plural(g.ideas, 'idea', 'ideas'), [['Recibidos en ' + a, g.recibidos], ['Mi cumpleaños', cumple ? cap1(enDias(C.dias(h, cumple))) : 'Sin fecha']]);
+  } else {
+    const b = C.presupuesto(D, p.id, a).anual;
+    html = b
+      ? heroe('Gastado en ' + esc(p.nombre) + ' · ' + a, C.pesos(g.total), [['Presupuesto', C.pesos(b.limite)], [b.queda >= 0 ? 'Queda' : 'Excedido', C.pesos(Math.abs(b.queda))], ['Ideas', g.ideas]], b.avance)
+      : heroe('Gastado en ' + esc(p.nombre) + ' · ' + a, C.pesos(g.total), [['Compras', g.compras], ['Por entregar', g.porEntregar], ['Ideas', g.ideas]]);
+  }
+  html += selectorAnios(D);
+  const otro = yo ? 'recibidos' : 'compras';
+  if (ui.filtro !== 'ideas' && ui.filtro !== otro) ui.filtro = 'ideas';
+  const lista = ui.filtro === 'ideas' ? C.ideas(D, p.id) : yo ? C.recibidos(D, p.id, a) : C.compras(D, p.id, a);
+  html += `<div class="c-filtros"><div class="d-segmentos" role="group" aria-label="Mostrar"><button data-a="filtro" data-v="ideas" aria-pressed="${ui.filtro === 'ideas'}">Ideas · ${g.ideas}</button>` +
+    `<button data-a="filtro" data-v="${otro}" aria-pressed="${ui.filtro === otro}">${yo ? 'Recibidos' : 'Compras'} ${a} · ${yo ? g.recibidos : g.compras}</button></div></div>`;
+  // Por ocasión (compras del año o con presupuesto)
+  if (!yo && ui.filtro === 'compras') {
+    const b = C.presupuesto(D, p.id, a);
+    const ids = new Set(Object.keys(g.porOcasion).concat(b.ocasiones.map((o) => o.id)));
+    const filas = D.ocasiones.filter((o) => ids.has(o.id)).map((o) => {
+      const x = g.porOcasion[o.id] || { total: 0, n: 0 }, pr = b.ocasiones.find((y) => y.id === o.id);
+      const sub = x.n + ' ' + C.plural(x.n, 'regalo', 'regalos') + (pr ? ' · presupuesto ' + C.pesos(pr.limite) : '');
+      return `<li class="d-fila c-ocasion"><span class="d-texto"><strong>${esc(o.nombre)}</strong><span>${sub}</span>${pr ? miniBarra(pr.avance, pr.tono) : ''}</span><span class="d-valor${pr && pr.tono === 'neg' ? ' d-valor--negativo' : ''}">${C.pesos(x.total)}</span></li>`;
+    });
+    if (filas.length) html += seccion('Por ocasión') + '<ul class="d-lista d-vidrio">' + filas.join('') + '</ul>';
+  }
+  html += seccion(ui.filtro === 'ideas' ? 'Ideas' : yo ? 'Recibidos en ' + a : 'Compras de ' + a);
+  if (lista.length) html += listaRegalos(D, lista, false);
+  else html += `<p class="c-texto" style="margin-top:0">${ui.filtro === 'ideas' ? (yo ? 'Anota aquí lo que te gustaría recibir.' : 'Todavía no hay ideas para ' + esc(p.nombre) + '.') : yo ? 'Nada recibido en ' + a + '.' : 'Nada comprado para ' + esc(p.nombre) + ' en ' + a + '.'}</p>`;
+  if (!yo && ui.filtro === 'compras' && g.sinPrecio) html += `<p class="c-nota">${g.sinPrecio} ${C.plural(g.sinPrecio, 'compra sin precio no suma', 'compras sin precio no suman')} al total.</p>`;
+  html += `<div class="c-acciones"><button class="d-boton" data-a="nuevo">${ico('mas', 20, 2.4)}${yo ? 'Anotar una idea' : 'Agregar para ' + esc(p.nombre)}</button></div>`;
+  // Cumpleaños y compartir
+  const cumple = C.proximaFecha(C.ocasion(D, 'cumple'), p, h);
+  html += '<ul class="d-lista d-vidrio" style="margin-top:16px">' +
+    fila({ icono: 'calendario', titulo: 'Cumpleaños', sub: p.cumple ? C.diaMes(p.cumple) + ' · ' + enDias(C.dias(h, cumple)) : 'Sin fecha: toca para agregarla', a: 'hoja', attrs: `data-h="persona" data-id="${esc(p.id)}"`, chev: true }) +
+    (yo ? fila({ icono: 'compartir', titulo: 'Compartir mis ideas', sub: D.compartir.activo ? 'Enlace activo' : 'Un enlace de solo lectura para enviar', a: 'tab', attrs: 'data-t="ajustes"', chev: true }) : '') + '</ul>';
+  html += estadoSync();
+  return html;
+}
+
+/* ---------- Fechas ---------- */
+function filaFecha(D, e) {
+  let valor;
+  if (e.listo) valor = '<span class="d-chip d-chip--positivo">Listo</span>';
+  else if (e.faltaPara.length) valor = `<span class="d-chip${e.tono === 'neg' ? ' d-chip--negativo' : e.tono === 'aviso' ? ' d-chip--aviso' : ''}">${e.faltaPara.length === e.personas.length ? 'Sin regalo' : 'Faltan ' + e.faltaPara.length}</span>`;
+  else { const n = e.estado.reduce((s, x) => s + x.ideas, 0); valor = `<span class="d-chip d-chip--acento">${n} ${C.plural(n, 'idea', 'ideas')}</span>`; }
+  const izq = `<span class="c-dia${e.tono ? ' c-dia--' + e.tono : ''}"><b>${+e.fecha.slice(8)}</b><small>${C.mesCorto(e.fecha)}</small></span>`;
+  return fila({ izq, titulo: esc(e.titulo), sub: cap1(C.nombreDia(e.fecha)) + ' · ' + (e.faltan === 0 ? 'hoy' : e.faltan === 1 ? 'mañana' : 'faltan ' + e.faltan + ' días'), valor, a: 'evento', attrs: `data-c="${esc(e.clave)}"` });
+}
+function vistaFechas() {
+  const D = datos(), h = hoy();
+  const fs = C.fechasProximas(D, h);
+  let html = '';
+  if (fs.length) {
+    const grupos = [];
+    for (const e of fs) {
+      const m = e.fecha.slice(0, 7);
+      if (!grupos.length || grupos[grupos.length - 1].m !== m) grupos.push({ m, xs: [] });
+      grupos[grupos.length - 1].xs.push(e);
+    }
+    html += grupos.map((g) => seccion(cap1(C.MESES[+g.m.slice(5) - 1]) + (g.m.slice(0, 4) !== h.slice(0, 4) ? ' ' + g.m.slice(0, 4) : '')) + '<ul class="d-lista d-vidrio">' + g.xs.map((e) => filaFecha(D, e)).join('') + '</ul>').join('');
+  } else html += '<p class="c-texto">Todavía no hay fechas. Agrega los cumpleaños y las fechas de las ocasiones en Ajustes.</p>';
+  const sinCumple = C.visibles(D).filter((p) => !p.cumple);
+  const sinFecha = D.ocasiones.filter((o) => o.id !== 'ninguna' && (o.fecha || {}).tipo === 'ninguna');
+  if (sinCumple.length) html += `<p class="c-nota" style="margin-top:16px">Sin fecha de cumpleaños: ${esc(nombres(D, sinCumple.map((p) => p.id)))}. <a href="#" data-a="tab" data-t="ajustes">Agregarla en Ajustes</a></p>`;
+  if (sinFecha.length) html += `<p class="c-nota">Sin fecha: ${esc(sinFecha.map((o) => o.nombre).join(', '))}.</p>`;
+  html += '<p class="c-nota">Avisa en ámbar cuando faltan 14 días o menos y todavía no hay regalo comprado, y en rojo a 7 días o menos.</p>';
+  html += estadoSync();
+  return html;
+}
+
+/* ---------- Ajustes ---------- */
+function vistaAjustes() {
+  const D = datos();
+  let html = seccion('Conexión');
+  if (!llave) {
+    html += '<div class="d-vidrio c-tarjeta"><form data-f="conectar"><label class="c-campo"><span>Código de 8 letras y números</span><input type="text" name="codigo" class="c-codigo" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABCD2345" required></label>' +
+      '<p class="c-error" id="errConectar" hidden></p><div style="display:grid;margin-top:14px"><button class="d-boton d-boton--ancho">Conectar este iPhone</button></div></form></div>' +
+      '<ol class="c-pasos"><li>Abre la tarea <a href="https://github.com/pablocarvallo/datos/actions/workflows/llaves.yml" target="_blank" rel="noopener"><b>Llaves</b></a> de pablocarvallo/datos y toca <b>Run workflow</b>.</li><li>Elige acción <b>crear</b>, tipo <b>dispositivo</b> y un nombre (por ejemplo, «iPhone Regalos»).</li><li>Abre la ejecución terminada: el código está en su resumen y vale 15 minutos.</li><li>Escríbelo aquí. Lo que ya anotaste en este iPhone se guarda en GitHub al conectar.</li></ol>';
+  } else {
+    html += '<ul class="d-lista d-vidrio">' +
+      fila({ icono: 'nube', titulo: esc(llave.nombre || 'Este iPhone'), sub: sync.error ? esc(sync.error) : 'Conectado a pablocarvallo/datos' + (sync.at ? ' · ' + hace(sync.at) : '') + (llave.id ? ' · llave ' + esc(llave.id) : ''), valor: sync.error ? '<span class="d-chip d-chip--aviso">Revisar</span>' : '<span class="d-chip d-chip--positivo">Al día</span>' }) +
+      fila({ icono: 'ciclos', titulo: 'Actualizar ahora', sub: cola.length ? cola.length + ' ' + C.plural(cola.length, 'cambio', 'cambios') + ' por guardar' : 'Trae lo último desde GitHub', a: 'actualizar', chev: true }) +
+      fila({ icono: 'llave', titulo: '<span class="c-peligro">Desconectar este iPhone</span>', sub: 'Los datos quedan en GitHub; para volver necesitas un código nuevo', a: 'desconectar', attrs: 'data-confirmar="Toca de nuevo para desconectar"' }) + '</ul>';
+  }
+  // Personas
+  html += seccion('Personas') + '<ul class="d-lista d-vidrio">' + D.personas.slice().sort((a, b) => (a.tipo === 'yo') - (b.tipo === 'yo')).map((p) => {
+    const b = p.presupuesto || {};
+    const sub = [p.cumple ? 'Cumpleaños ' + C.diaMes(p.cumple) : 'Sin cumpleaños'];
+    if (b.anual) sub.push('presupuesto ' + C.pesos(b.anual) + ' al año');
+    if (p.oculta) sub.push('oculta');
+    return fila({ izq: avatar(p), titulo: esc(p.nombre), sub: esc(sub.join(' · ')), a: 'hoja', attrs: `data-h="persona" data-id="${esc(p.id)}"`, chev: true });
+  }).join('') + fila({ icono: 'mas', titulo: 'Agregar persona', a: 'hoja', attrs: 'data-h="persona-nueva"' }) + '</ul>';
+  // Ocasiones
+  html += seccion('Ocasiones') + '<ul class="d-lista d-vidrio">' + D.ocasiones.map((o) => fila({ icono: o.id === 'cumple' ? 'fiesta' : o.id === 'ninguna' ? 'etiqueta' : 'calendario', titulo: esc(o.nombre), sub: esc(o.id === 'ninguna' ? 'Regalos sin fecha especial' : C.textoFecha(o) + (o.para && o.para.length ? ' · ' + nombres(D, o.para) : '')), a: 'hoja', attrs: `data-h="ocasion" data-id="${esc(o.id)}"`, chev: true })).join('') +
+    fila({ icono: 'mas', titulo: 'Agregar ocasión', a: 'hoja', attrs: 'data-h="ocasion-nueva"' }) + '</ul>';
+  // Compartir
+  const yo = C.yoDe(D), co = D.compartir;
+  html += seccion('Compartir mis ideas') + `<p class="c-texto" style="margin-top:0">Un enlace de solo lectura con las ideas de <b>${esc(yo ? yo.nombre : 'Yo')}</b> que aún no recibes: foto, precio, tienda y link. No muestra notas ni nada de las demás personas.</p>`;
+  if (!llave) html += '<p class="c-nota">Para crear el enlace, primero conecta este iPhone.</p>';
+  else if (!co.activo || !co.token) html += '<div class="c-acciones"><button class="d-boton" data-a="enlace-crear">' + ico('enlace', 20) + 'Crear enlace</button></div>';
+  else {
+    html += '<ul class="d-lista d-vidrio" style="margin-top:12px">' +
+      fila({ icono: 'compartir', titulo: 'Compartir enlace', a: 'enlace-compartir', chev: true }) +
+      fila({ icono: 'copiar', titulo: 'Copiar enlace', a: 'enlace-copiar' }) +
+      `<li><a class="d-fila c-fila" href="${esc(LISTA + '#' + co.token)}" target="_blank" rel="noopener" style="text-decoration:none"><span class="d-cuadro">${ico('ojo', 18)}</span><span class="d-texto"><strong>Ver la lista</strong><span>Como la ven los demás</span></span><span class="c-chev">${ico('chev', 18)}</span></a></li>` +
+      fila({ icono: 'ciclos', titulo: 'Cambiar enlace', sub: 'El enlace anterior deja de funcionar', a: 'enlace-cambiar', attrs: 'data-confirmar="Toca de nuevo para cambiarlo"' }) +
+      fila({ icono: 'llave', titulo: '<span class="c-peligro">Desactivar enlace</span>', a: 'enlace-desactivar', attrs: 'data-confirmar="Toca de nuevo para desactivarlo"' }) + '</ul>' +
+      `<div class="d-vidrio c-tarjeta" style="margin-top:12px"><form data-f="nombre-lista"><label class="c-campo"><span>Nombre que se muestra en la lista</span><div class="c-linea"><input type="text" name="nombre" maxlength="40" value="${esc(co.nombre || '')}" placeholder="Pablo"><button class="c-mini">Guardar</button></div></label></form></div>` +
+      `<p class="c-enlace">${esc(LISTA + '#' + co.token)}</p>` +
+      (cola.length ? '<p class="c-nota">El enlace funciona cuando terminan de guardarse los cambios en GitHub.</p>' : '');
+  }
+  // Apariencia
+  const seg = (nombre, op, val) => `<div class="d-segmentos" role="group" aria-label="${nombre}">${op.map(([v, t]) => `<button data-a="pref" data-k="${{ Tema: 'tema', Vidrio: 'vidrio', Skin: 'skin' }[nombre]}" data-v="${v}" aria-pressed="${val === v}">${t}</button>`).join('')}</div>`;
+  html += seccion('Apariencia') + '<ul class="d-lista d-vidrio">' +
+    `<li class="d-fila c-ajuste-seg"><span class="d-texto"><strong>Skin</strong></span>${seg('Skin', [['vidrio', 'Vidrio'], ['tinta', 'Tinta electrónica']], prefs.skin)}</li>` +
+    `<li class="d-fila c-ajuste-seg"><span class="d-texto"><strong>Tema</strong></span>${seg('Tema', [['auto', 'Automático'], ['claro', 'Claro'], ['oscuro', 'Oscuro']], prefs.tema)}</li>` +
+    (prefs.skin === 'tinta' ? '' : `<li class="d-fila c-ajuste-seg"><span class="d-texto"><strong>Vidrio</strong></span>${seg('Vidrio', [['claro', 'Claro'], ['tintado', 'Tintado']], prefs.vidrio)}</li>`) + '</ul>';
+  // Respaldo
+  html += seccion('Respaldo') + '<ul class="d-lista d-vidrio">' +
+    fila({ icono: 'copiar', titulo: 'Copiar respaldo', sub: 'Personas, ocasiones y regalos en un texto (las fotos quedan en GitHub)', a: 'respaldo', chev: true }) + '</ul>' +
+    '<div class="d-vidrio c-tarjeta" style="margin-top:12px"><form data-f="importar"><label class="c-campo"><span>Traer un respaldo</span><textarea name="texto" class="c-codigo-texto" spellcheck="false" autocapitalize="off" placeholder="Pega aquí el texto del respaldo"></textarea></label>' +
+    '<p class="c-error" id="errImportar" hidden></p><div style="display:grid;margin-top:14px"><button class="d-boton d-boton--ancho">Revisar respaldo</button></div></form></div>' +
+    '<p class="c-nota">Cada cambio queda además en el historial de GitHub, desde donde se puede recuperar cualquier versión.</p>';
+  html += '<p class="c-nota">Las versiones nuevas llegan solas al abrir Regalos: no hace falta volver a agregarla a la pantalla de inicio.</p>';
+  html += `<p class="c-estado">Regalos ${C.VERSION} · Domésticas 27</p>`;
+  return html;
+}
+
+/* ---------- Hojas ---------- */
+const pie = (enviar, extra = '') => `<p class="c-error" data-error hidden></p><div class="c-pila"><button class="d-boton">${enviar}</button>${extra}<button type="button" class="d-boton d-boton--discreto" data-a="cerrar">Cancelar</button></div>`;
+const borrarBtn = (que) => `<button type="button" class="d-boton c-boton-peligro" data-a="borrar" data-confirmar="Toca de nuevo para eliminar">Eliminar ${que}</button>`;
+const radios = (nombre, ops, val) => '<div class="c-chips">' + ops.map(([v, t]) => `<input type="radio" name="${nombre}" id="${nombre}-${esc(v)}" value="${esc(v)}"${String(v) === String(val) ? ' checked' : ''}><label for="${nombre}-${esc(v)}">${esc(t)}</label>`).join('') + '</div>';
+const opciones = (ops, val) => ops.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(val) ? ' selected' : ''}>${esc(t)}</option>`).join('');
+const diasOps = (vacio) => (vacio ? [['', vacio]] : []).concat(Array.from({ length: 31 }, (_, i) => [i + 1, String(i + 1)]));
+const mesesOps = (vacio) => (vacio ? [['', vacio]] : []).concat(C.MESES.map((m, i) => [i + 1, cap1(m)]));
+const estadosOps = (D, pid) => C.estadosDe(D, pid).map((e) => [e, C.ESTADOS[e]]);
+const aniosOps = (s) => [s - 1, s, s + 1].map((y) => [y, String(y)]);
+
+function fotoCaja() {
+  const r = hoja.regalo || {};
+  const src = hoja.fotoNueva ? urlFoto(hoja.fotoNueva) : !hoja.quitarFoto && r.foto ? enMemoria.get(r.foto) : null;
+  const id = !hoja.fotoNueva && !hoja.quitarFoto && r.foto ? r.foto : '';
+  return ico('foto', 44, 1.5) + (src ? `<img src="${src}" alt="">` : id ? `<img data-foto="${esc(id)}" alt="">` : '');
+}
+function formRegalo(D, h) {
+  const r = hoja.regalo, nuevo = hoja.tipo === 'regalo-nuevo';
+  const pid = r.persona, yo = pid && C.esYo(D, pid);
+  const anio = r.anio || C.anioSugerido(D, pid, r.ocasion, h);
+  const fecha = r.estado === 'recibido' ? r.recibido : r.comprado;
+  const tieneFoto = hoja.fotoNueva || (!hoja.quitarFoto && r.foto);
+  return `<form data-f="regalo" novalidate><h2>${nuevo ? (yo ? 'Nueva idea para mí' : pid ? 'Nuevo regalo para ' + esc(C.persona(D, pid).nombre) : 'Nuevo regalo') : 'Editar regalo'}</h2>` +
+    `<div class="c-foto" id="fotoCaja">${fotoCaja()}</div>` +
+    `<div class="c-foto-acc"><label class="c-mini c-mini--discreto" for="archivoFoto">${ico('foto', 17)}${tieneFoto ? 'Cambiar foto' : 'Elegir foto'}</label><input type="file" id="archivoFoto" class="c-oculto" accept="image/*">` +
+    `<button type="button" class="c-mini c-mini--discreto" data-a="quitar-foto"${tieneFoto ? '' : ' hidden'}>Quitar</button></div>` +
+    `<label class="c-campo"><span>Link del producto</span><div class="c-linea"><input type="url" name="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" value="${esc(r.url || '')}"><button type="button" class="c-mini" data-a="traer-link">Traer</button></div></label>` +
+    `<p class="c-nota-campo" id="notaLink"${llave ? ' hidden' : ''}>${llave ? '' : 'Con el iPhone conectado, «Traer» busca la foto, el nombre y el precio.'}</p>` +
+    `<label class="c-campo"><span>Qué es</span><input type="text" name="titulo" maxlength="160" autocomplete="off" value="${esc(r.titulo || '')}" placeholder="Ej. Audífonos inalámbricos"></label>` +
+    `<label class="c-campo"><span>Tienda o sitio</span><input type="text" name="tienda" maxlength="60" autocomplete="off" value="${esc(r.tienda || '')}" placeholder="Ej. Falabella"></label>` +
+    `<label class="c-campo"><span>Precio</span><div class="c-prefijo"><b>$</b><input type="text" name="precio" inputmode="numeric" autocomplete="off" placeholder="Ej. 24.990" value="${C.precioTexto(r.precio)}"></div></label>` +
+    `<fieldset class="c-campo"><legend>Para</legend>${radios('persona', ordenPersonas(D).concat(pid && C.persona(D, pid) && C.persona(D, pid).oculta ? [C.persona(D, pid)] : []).map((p) => [p.id, p.tipo === 'yo' ? 'Para mí' : p.nombre]), pid)}</fieldset>` +
+    `<fieldset class="c-campo"><legend>Estado</legend><div id="chipsEstado">${radios('estado', estadosOps(D, pid || 'flor'), r.estado)}</div></fieldset>` +
+    `<label class="c-campo" id="campoFecha"${r.estado === 'idea' ? ' hidden' : ''}><span id="etiquetaFecha">${r.estado === 'recibido' ? 'Fecha en que llegó' : 'Fecha de compra'}</span><input type="date" name="fecha" max="${h}" value="${esc(fecha || h)}"></label>` +
+    `<fieldset class="c-campo"><legend>Ocasión</legend>${radios('ocasion', D.ocasiones.map((o) => [o.id, o.nombre]), r.ocasion)}</fieldset>` +
+    `<fieldset class="c-campo" id="campoAnio"${r.ocasion === 'ninguna' ? ' hidden' : ''}><legend>Año de la ocasión</legend><div id="chipsAnio">${radios('anio', aniosOps(anio), anio)}</div></fieldset>` +
+    `<label class="c-campo"><span>Nota (opcional)</span><textarea name="nota" maxlength="600" placeholder="Talla, color, quién lo sugirió…">${esc(r.nota || '')}</textarea></label>` +
+    pie(nuevo ? 'Guardar' : 'Guardar cambios', nuevo ? '' : borrarBtn('regalo')) + '</form>';
+}
+function detalleRegalo(D, h) {
+  const r = D.regalos.find((x) => x.id === hoja.id);
+  if (!r) return '<h2>Regalo no encontrado</h2><div class="c-pila"><button class="d-boton d-boton--discreto" data-a="cerrar">Cerrar</button></div>';
+  const yo = C.esYo(D, r.persona), oc = C.nombreOcasion(D, r);
+  const fechas = [];
+  if (r.comprado && C.esCompra(r)) fechas.push('Comprado el ' + C.fechaLarga(r.comprado, h));
+  if (r.entregado && r.estado === 'entregado') fechas.push('entregado el ' + C.fechaLarga(r.entregado, h));
+  if (r.recibido && r.estado === 'recibido') fechas.push('Llegó el ' + C.fechaLarga(r.recibido, h));
+  if (r.estado === 'idea' && r.creado) fechas.push('Anotado el ' + C.fechaLarga(r.creado, h));
+  const url = /^https?:\/\//.test(r.url || '') ? r.url : '';
+  let acc = '';
+  if (r.estado === 'idea' && !yo) acc += `<button class="d-boton" data-a="hoja" data-h="comprar" data-id="${esc(r.id)}">${ico('check', 20)}Marcar como comprado</button>`;
+  if (r.estado === 'idea' && yo) acc += `<button class="d-boton" data-a="recibido" data-id="${esc(r.id)}">${ico('check', 20)}Marcar como recibido</button>`;
+  if (r.estado === 'comprado') acc += `<button class="d-boton" data-a="entregado" data-id="${esc(r.id)}">${ico('regalo', 20)}Marcar como entregado</button>`;
+  if (url) acc += `<a class="d-boton d-boton--discreto" href="${esc(url)}" target="_blank" rel="noopener">${ico('enlace', 20)}Abrir en ${esc(r.tienda || C.tiendaDeUrl(url) || 'la tienda')}</a>`;
+  acc += `<button class="d-boton d-boton--discreto" data-a="hoja" data-h="regalo-editar" data-id="${esc(r.id)}">${ico('lapiz', 20)}Editar</button>`;
+  if (r.estado === 'entregado') acc += `<button class="d-boton d-boton--discreto" data-a="estado" data-id="${esc(r.id)}" data-v="comprado">Todavía no se entrega</button>`;
+  if (C.esCompra(r) || r.estado === 'recibido') acc += `<button class="d-boton d-boton--discreto" data-a="estado" data-id="${esc(r.id)}" data-v="idea">Volver a idea</button>`;
+  return (r.foto ? `<div class="c-foto">${ico('foto', 44, 1.5)}<img data-foto="${esc(r.foto)}" alt=""></div>` : '') +
+    `<h2>${esc(r.titulo)}</h2><p>${esc(nombrePara(D, r.persona))}${oc ? ' · ' + esc(oc) : ''}${r.tienda ? ' · ' + esc(r.tienda) : ''}</p>` +
+    `<div class="c-precio-detalle">${r.precio ? C.pesos(r.precio) : '<span style="font-size:20px;color:var(--tinta-2)">Sin precio</span>'}</div>` +
+    `<div class="c-chips-detalle">${chipEstado(r)}</div>` + (fechas.length ? `<p>${esc(cap1(fechas.join(' y ')))}.</p>` : '') +
+    (r.nota ? `<p class="c-nota-detalle">${esc(r.nota)}</p>` : '') +
+    `<div class="c-pila">${acc}<button type="button" class="d-boton c-boton-peligro" data-a="borrar" data-confirmar="Toca de nuevo para eliminar">Eliminar</button><button type="button" class="d-boton d-boton--discreto" data-a="cerrar">Cerrar</button></div>`;
+}
+function formComprar(D, h) {
+  const r = D.regalos.find((x) => x.id === hoja.id);
+  if (!r) return '<h2>Regalo no encontrado</h2>';
+  const anio = r.anio || C.anioSugerido(D, r.persona, r.ocasion, h);
+  return `<form data-f="comprar"><h2>Marcar como comprado</h2><p>${esc(r.titulo)} · ${esc(nombrePara(D, r.persona))}</p>` +
+    `<label class="c-campo"><span>Precio pagado</span><div class="c-prefijo"><b>$</b><input type="text" name="precio" inputmode="numeric" autocomplete="off" placeholder="Ej. 24.990" value="${C.precioTexto(r.precio)}"></div></label>` +
+    `<label class="c-campo"><span>Fecha de compra</span><input type="date" name="fecha" max="${h}" value="${h}"></label>` +
+    `<fieldset class="c-campo"><legend>Ocasión</legend>${radios('ocasion', D.ocasiones.map((o) => [o.id, o.nombre]), r.ocasion)}</fieldset>` +
+    `<fieldset class="c-campo" id="campoAnio"${r.ocasion === 'ninguna' ? ' hidden' : ''}><legend>Año de la ocasión</legend><div id="chipsAnio">${radios('anio', aniosOps(anio), anio)}</div></fieldset>` +
+    `<label class="c-interruptor"><span>Ya lo entregué<small>Queda como entregado hoy</small></span><input type="checkbox" name="entregado"></label>` +
+    pie('Guardar compra') + '</form>';
+}
+function formPersona(D) {
+  const nueva = hoja.tipo === 'persona-nueva';
+  const p = nueva ? { id: '', nombre: '', tipo: 'persona', cumple: null, presupuesto: null, oculta: false } : C.persona(D, hoja.id);
+  if (!p) return '<h2>Persona no encontrada</h2>';
+  const [mes, dia] = p.cumple ? p.cumple.split('-').map(Number) : ['', ''];
+  const b = p.presupuesto || {}, yo = p.tipo === 'yo';
+  const ocs = D.ocasiones.filter((o) => o.id !== 'ninguna');
+  return `<form data-f="persona"><h2>${nueva ? 'Nueva persona' : yo ? 'Mis datos' : esc(p.nombre)}</h2>` +
+    `<label class="c-campo"><span>Nombre</span><input type="text" name="nombre" maxlength="30" autocomplete="off" value="${esc(p.nombre)}" required></label>` +
+    `<fieldset class="c-campo"><legend>Cumpleaños</legend><div class="c-dos-campos"><select name="dia" aria-label="Día">${opciones(diasOps('Día'), dia)}</select><select name="mes" aria-label="Mes">${opciones(mesesOps('Mes'), mes)}</select></div></fieldset>` +
+    (yo ? '<p>Tus ideas de regalo son las que quieres recibir: no suman al total gastado.</p>' :
+      `<label class="c-campo"><span>Presupuesto al año (opcional)</span><div class="c-prefijo"><b>$</b><input type="text" name="anual" inputmode="numeric" autocomplete="off" placeholder="Sin presupuesto" value="${C.precioTexto(b.anual)}"></div></label>` +
+      `<fieldset class="c-campo"><legend>Presupuesto por ocasión (opcional)</legend><div class="c-presupuestos">${ocs.map((o) => `<label class="c-campo" style="margin-top:6px"><span>${esc(o.nombre)}</span><div class="c-prefijo"><b>$</b><input type="text" name="po-${esc(o.id)}" inputmode="numeric" autocomplete="off" value="${C.precioTexto((b.ocasiones || {})[o.id])}"></div></label>`).join('')}</div></fieldset>` +
+      (nueva ? '' : `<label class="c-interruptor"><span>Ocultar<small>No aparece en la pantalla principal ni en las fechas; sus regalos se conservan</small></span><input type="checkbox" name="oculta"${p.oculta ? ' checked' : ''}></label>`)) +
+    pie(nueva ? 'Agregar persona' : 'Guardar cambios', nueva || yo ? '' : borrarBtn('persona')) + '</form>';
+}
+function formOcasion(D) {
+  const nueva = hoja.tipo === 'ocasion-nueva';
+  const o = nueva ? { id: '', nombre: '', fecha: { tipo: 'fija', dia: '', mes: '' }, para: null } : C.ocasion(D, hoja.id);
+  if (!o) return '<h2>Ocasión no encontrada</h2>';
+  const f = o.fecha || { tipo: 'ninguna' }, fija = C.FIJAS.includes(o.id);
+  const tipos = [['ninguna', 'Sin fecha'], ['fija', 'Fecha fija'], ['semana', 'Día de la semana']];
+  return `<form data-f="ocasion"><h2>${nueva ? 'Nueva ocasión' : esc(o.nombre)}</h2>` +
+    `<label class="c-campo"><span>Nombre</span><input type="text" name="nombre" maxlength="40" autocomplete="off" value="${esc(o.nombre)}" placeholder="Ej. Día del Padre" required></label>` +
+    (fija ? `<p>${o.id === 'cumple' ? 'La fecha es el cumpleaños de cada persona (en Ajustes → Personas).' : 'Para los regalos sin fecha especial.'}</p>` :
+      `<fieldset class="c-campo"><legend>Fecha</legend>${radios('tipo', tipos, f.tipo)}</fieldset>` +
+      `<div class="c-campo" data-grupo="fija"${f.tipo === 'fija' ? '' : ' hidden'}><div class="c-dos-campos"><select name="dia" aria-label="Día">${opciones(diasOps('Día'), f.dia)}</select><select name="mes" aria-label="Mes">${opciones(mesesOps('Mes'), f.mes)}</select></div></div>` +
+      `<div class="c-campo" data-grupo="semana"${f.tipo === 'semana' ? '' : ' hidden'}><div class="c-tres-campos"><select name="n" aria-label="Cuál">${opciones([1, 2, 3, 4, 5].map((n) => [n, cap1(C.ORDINAL[n])]), f.n || 2)}</select><select name="ds" aria-label="Día de la semana">${opciones(C.DIAS.map((x, i) => [i, x]), f.dia != null && f.tipo === 'semana' ? f.dia : 0)}</select><select name="ms" aria-label="Mes">${opciones(mesesOps(''), f.tipo === 'semana' ? f.mes : 5)}</select></div></div>` +
+      `<fieldset class="c-campo"><legend>Para quién (sin marcar, para todas)</legend><div class="c-chips">${C.visibles(D).map((p) => `<input type="checkbox" name="para" id="para-${esc(p.id)}" value="${esc(p.id)}"${(o.para || []).includes(p.id) ? ' checked' : ''}><label for="para-${esc(p.id)}">${esc(p.tipo === 'yo' ? 'Yo' : p.nombre)}</label>`).join('')}</div></fieldset>`) +
+    pie(nueva ? 'Agregar ocasión' : 'Guardar cambios', nueva || fija ? '' : borrarBtn('ocasión')) + '</form>';
+}
+function hojaEvento(D, h) {
+  const e = C.fechasProximas(D, h).find((x) => x.clave === hoja.clave);
+  if (!e) return '<h2>Fecha no encontrada</h2><div class="c-pila"><button class="d-boton d-boton--discreto" data-a="cerrar">Cerrar</button></div>';
+  const filas = e.estado.map((x) => {
+    const p = C.persona(D, x.persona);
+    const sub = x.yo ? (x.ideas ? x.ideas + ' ' + C.plural(x.ideas, 'idea', 'ideas') + ' para este día' : 'Sin ideas para este día') + (x.recibidos ? ' · ' + x.recibidos + ' ' + C.plural(x.recibidos, 'recibido', 'recibidos') : '')
+      : (x.compras ? x.compras + ' ' + C.plural(x.compras, 'regalo comprado', 'regalos comprados') : 'Sin regalo todavía') + (x.ideas ? ' · ' + x.ideas + ' ' + C.plural(x.ideas, 'idea', 'ideas') : '');
+    const valor = x.yo ? '' : x.compras ? '<span class="d-chip d-chip--positivo">Listo</span>' : `<span class="d-chip${e.tono === 'neg' ? ' d-chip--negativo' : e.tono === 'aviso' ? ' d-chip--aviso' : ''}">Falta</span>`;
+    return fila({ izq: avatar(p), titulo: esc(p.tipo === 'yo' ? 'Yo' : p.nombre), sub: esc(sub), valor, a: 'persona', attrs: `data-id="${esc(p.id)}"` });
+  }).join('');
+  return `<h2>${esc(e.titulo)}</h2><p>${cap1(C.nombreDia(e.fecha))} ${C.fechaLarga(e.fecha, h)} · <b>${e.faltan === 0 ? 'hoy' : e.faltan === 1 ? 'mañana' : 'faltan ' + e.faltan + ' días'}</b></p>` +
+    `<ul class="d-lista d-vidrio">${filas}</ul>` +
+    `<div class="c-pila"><button class="d-boton" data-a="nuevo" data-ocasion="${esc(e.ocasion)}" data-anio="${e.anio}"${e.personas.length === 1 ? ` data-persona="${esc(e.personas[0])}"` : ''}>${ico('mas', 20, 2.4)}Agregar regalo para esta fecha</button><button type="button" class="d-boton d-boton--discreto" data-a="cerrar">Cerrar</button></div>`;
+}
+function ayuda() {
+  return '<h2>Cómo funciona Regalos</h2>' +
+    '<h3>Ideas y compras</h3><p>Anota una idea con su foto, link, tienda y precio. Cuando la compras, márcala como comprada con el precio pagado: desde ahí suma al total de esa persona. Al darla, márcala como entregada. Las compras que faltan por dar aparecen en «Por entregar».</p>' +
+    '<h3>Traer datos del link</h3><p>Pega el link del producto y toca «Traer»: se buscan la foto, el nombre y el precio en la página. Algunas tiendas no lo permiten; en ese caso elige la foto desde la galería o toma una captura.</p>' +
+    '<h3>Totales</h3><p>Cada regalo pertenece al año de su ocasión: un regalo comprado en diciembre para un cumpleaños de marzo suma en el año de ese cumpleaños. Los regalos sin ocasión suman en el año de la compra. Lo que anotas para ti no suma al gasto.</p>' +
+    '<h3>Presupuestos</h3><p>Cada persona puede tener un presupuesto al año y por ocasión. La barra se pone ámbar al llegar al 90 % y roja al pasarse.</p>' +
+    '<h3>Fechas</h3><p>Los cumpleaños y las ocasiones con fecha muestran cuánto falta. A 14 días o menos sin regalo comprado avisa en ámbar, y a 7 días o menos, en rojo.</p>' +
+    '<h3>Mis ideas</h3><p>En «Yo» anotas lo que te gustaría recibir. En Ajustes puedes crear un enlace de solo lectura para compartir esas ideas.</p>' +
+    '<h3>Dónde se guarda</h3><p>Todo se guarda en GitHub (pablocarvallo/datos) a través de domesticas-api, con la llave de este iPhone; cada foto va en su propio archivo. Sin conexión, los cambios esperan en el iPhone y se guardan al volver la señal.</p>' +
+    '<div class="c-pila"><button class="d-boton d-boton--discreto" data-a="cerrar">Cerrar</button></div>';
+}
+function contenidoHoja() {
+  const D = datos(), h = hoy(), t = hoja.tipo;
+  if (t === 'regalo-nuevo' || t === 'regalo-editar') return formRegalo(D, h);
+  if (t === 'regalo') return detalleRegalo(D, h);
+  if (t === 'comprar') return formComprar(D, h);
+  if (t === 'persona' || t === 'persona-nueva') return formPersona(D);
+  if (t === 'ocasion' || t === 'ocasion-nueva') return formOcasion(D);
+  if (t === 'evento') return hojaEvento(D, h);
+  if (t === 'importar') return `<h2>Traer respaldo</h2><p>El respaldo trae <b>${esc(hoja.respaldo.resumen)}</b>.</p><p>Reemplaza las personas, ocasiones y regalos de Regalos y se guarda en GitHub. El enlace para compartir se mantiene.</p>` +
+    `<div class="c-pila"><button class="d-boton" data-a="importar">Traer respaldo</button><button type="button" class="d-boton d-boton--discreto" data-a="cerrar">Cancelar</button></div>`;
+  if (t === 'ayuda') return ayuda();
+  return '';
+}
+function abrirHoja(tipo, extra) {
+  hoja = Object.assign({ tipo }, extra || {});
+  const D = datos(), h = hoy();
+  if (tipo === 'regalo-nuevo') {
+    const pid = hoja.persona && C.persona(D, hoja.persona) ? hoja.persona : null;
+    const oc = hoja.ocasion || 'ninguna';
+    hoja.regalo = { id: C.nuevoId('r'), persona: pid, titulo: '', tienda: '', url: '', precio: null, foto: null, ocasion: oc, anio: hoja.anio ? +hoja.anio : null, estado: 'idea', creado: h, comprado: null, entregado: null, nota: '' };
+  }
+  if (tipo === 'regalo-editar') {
+    const r = D.regalos.find((x) => x.id === hoja.id);
+    hoja.regalo = r ? JSON.parse(JSON.stringify(r)) : null;
+    if (!r) hoja.tipo = 'regalo';
+  }
+  const el = $('hoja'), fondo = $('fondoHoja');
+  el.innerHTML = contenidoHoja();
+  el.hidden = false; fondo.hidden = false;
+  el.scrollTop = 0;
+  cargarFotos(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('abierta'); fondo.classList.add('abierta'); }));
+}
+function cerrarHoja() {
+  const el = $('hoja'), fondo = $('fondoHoja');
+  if (el.hidden) return;
+  hoja = null;
+  el.classList.remove('abierta'); fondo.classList.remove('abierta');
+  setTimeout(() => { if (!hoja) { el.hidden = true; fondo.hidden = true; el.innerHTML = ''; } }, 320);
+}
+// Gesto de iOS para cerrar la hoja: arrastrarla hacia abajo desde el asa, o desde cualquier parte cuando su contenido
+// está arriba del todo. Se decide con el primer movimiento del dedo, que es el único que Safari deja cancelar.
+(function () {
+  const el = $('hoja'), fondo = $('fondoHoja');
+  let t = null;
+  function soltar(cerrar) {
+    el.style.transition = ''; fondo.style.transition = '';
+    el.style.transform = ''; fondo.style.opacity = '';
+    if (cerrar) cerrarHoja();
+  }
+  el.addEventListener('touchstart', (e) => {
+    t = null;
+    if (e.touches.length !== 1 || !el.classList.contains('abierta')) return;
+    const p = e.touches[0], asa = p.clientY - el.getBoundingClientRect().top < 44;
+    t = { x: p.clientX, y: p.clientY, puede: asa || el.scrollTop <= 0, arrastre: false, dy: 0, v: 0, ultY: p.clientY, ultT: e.timeStamp };
+  }, { passive: true });
+  el.addEventListener('touchmove', (e) => {
+    if (!t) return;
+    if (e.touches.length !== 1) { if (t.arrastre) soltar(false); t = null; return; }
+    const p = e.touches[0], dy = p.clientY - t.y;
+    if (!t.arrastre) {
+      if (!t.puede || dy <= 0 || Math.abs(p.clientX - t.x) > dy || !e.cancelable) { t = null; return; }
+      t.arrastre = true;
+      el.style.transition = 'none'; fondo.style.transition = 'none';
+    }
+    e.preventDefault();
+    t.dy = Math.max(0, dy);
+    el.style.transform = 'translateY(' + t.dy + 'px)';
+    fondo.style.opacity = String(Math.max(0, 1 - t.dy / (el.offsetHeight || 1)));
+    const dt = e.timeStamp - t.ultT;
+    if (dt > 0) t.v = (p.clientY - t.ultY) / dt;
+    t.ultY = p.clientY; t.ultT = e.timeStamp;
+  }, { passive: false });
+  el.addEventListener('touchend', (e) => {
+    if (!t || !t.arrastre) { t = null; return; }
+    const v = e.timeStamp - t.ultT > 120 ? 0 : t.v;   // si el dedo se detuvo antes de soltar, no hay impulso
+    soltar(t.dy > Math.min(140, el.offsetHeight * 0.3) || (v > 0.5 && t.dy > 30));
+    t = null;
+  });
+  el.addEventListener('touchcancel', () => { if (t && t.arrastre) soltar(false); t = null; });
+})();
+function errorHoja(msg) { const e = $('hoja').querySelector('[data-error]'); if (e) { e.textContent = msg; e.hidden = !msg; if (msg) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+
+/* ---------- Aviso flotante ---------- */
+let tToast = 0;
+function avisar(titulo, sub, error) {
+  $('toastT').textContent = titulo; $('toastS').textContent = sub || '';
+  $('toast').classList.toggle('c-toast--error', !!error || /^No se pudo/.test(titulo));
+  $('toast').classList.add('ver');
+  clearTimeout(tToast); tToast = setTimeout(() => $('toast').classList.remove('ver'), 2800);
+}
+
+/* ---------- Acciones ---------- */
+function regaloDe(id) { return datos().regalos.find((r) => r.id === id) || null; }
+function guardarRegaloCambio(r, mensaje) { return hacer({ tipo: 'guardarRegalo', regalo: r }, mensaje + ' «' + r.titulo.slice(0, 40) + '»'); }
+function nuevoToken() { const b = new Uint8Array(24); crypto.getRandomValues(b); return btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+const enlace = () => LISTA + '#' + datos().compartir.token;
+function copiarTexto(texto, ok) {
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok, () => avisar('No se pudo copiar'));
+  else avisar('No se pudo copiar');
+}
+function pintarFoto() {
+  const caja = $('fotoCaja'); if (!caja) return;
+  caja.innerHTML = fotoCaja();
+  cargarFotos(caja);
+  const tiene = hoja.fotoNueva || (!hoja.quitarFoto && hoja.regalo.foto);
+  const q = $('hoja').querySelector('[data-a="quitar-foto"]'); if (q) q.hidden = !tiene;
+  const l = $('hoja').querySelector('label[for="archivoFoto"]'); if (l) l.innerHTML = ico('foto', 17) + (tiene ? 'Cambiar foto' : 'Elegir foto');
+}
+function notaLink(texto, error) { const n = $('notaLink'); if (!n) return; n.textContent = texto || ''; n.hidden = !texto; n.classList.toggle('c-nota-campo--error', !!error); }
+async function traerLink(auto) {
+  const f = $('hoja').querySelector('form[data-f="regalo"]'); if (!f) return;
+  const url = f.url.value.trim();
+  if (!/^https?:\/\/\S+\.\S+/i.test(url)) { if (!auto) notaLink('Pega un link que empiece con https://', true); return; }
+  if (!f.tienda.value.trim()) f.tienda.value = C.tiendaDeUrl(url);
+  if (!llave) { notaLink('Para traer la foto, el nombre y el precio, conecta este iPhone en Ajustes.'); return; }
+  const b = f.querySelector('[data-a="traer-link"]'); b.disabled = true; b.textContent = 'Buscando…';
+  notaLink('Leyendo la página de la tienda…');
+  try {
+    const r = await api('GET', '/api/vista-previa?url=' + encodeURIComponent(url));
+    if (!hoja || !f.isConnected) return;
+    if (r.titulo && !f.titulo.value.trim()) f.titulo.value = r.titulo;
+    if (r.tienda) f.tienda.value = r.tienda;
+    if (r.precio && !f.precio.value.trim()) f.precio.value = C.precioTexto(r.precio);
+    let txt = 'Listo: revisa los datos.';
+    if (r.foto) {
+      try { hoja.fotoNueva = await comprimir(r.foto); hoja.quitarFoto = false; pintarFoto(); }
+      catch (e) { txt = 'No se pudo usar la foto de la tienda: elígela desde la galería.'; }
+    } else txt = 'La página no trae foto: elígela desde la galería o toma una captura.';
+    if (r.precioOtraMoneda) txt += ' El precio está en ' + r.precioOtraMoneda + ': anótalo en pesos.';
+    notaLink(txt);
+  } catch (e) {
+    notaLink(e.status ? e.message : 'Sin conexión: elige la foto a mano o inténtalo después.', true);
+  } finally { if (b.isConnected) { b.disabled = false; b.textContent = 'Traer'; } }
+}
+const ACCIONES = {
+  tab(el) { ui.tab = el.dataset.t; ui.persona = null; guardarUI(); cerrarHoja(); window.scrollTo(0, 0); render(); },
+  persona(el) { ui.tab = 'inicio'; ui.persona = el.dataset.id; ui.filtro = 'ideas'; guardarUI(); cerrarHoja(); window.scrollTo(0, 0); render(); },
+  volver() { ui.persona = null; guardarUI(); window.scrollTo(0, 0); render(); },
+  anio(el) { ui.anio = +el.dataset.v === anioActual() ? null : +el.dataset.v; guardarUI(); render(); },
+  filtro(el) { ui.filtro = el.dataset.v; guardarUI(); render(); },
+  nuevo(el) { abrirHoja('regalo-nuevo', { persona: el.dataset.persona || (ui.tab === 'inicio' ? ui.persona : null), ocasion: el.dataset.ocasion || null, anio: el.dataset.anio || null }); },
+  ver(el) { abrirHoja('regalo', { id: el.dataset.id }); },
+  evento(el) { abrirHoja('evento', { clave: el.dataset.c }); },
+  ayuda() { abrirHoja('ayuda'); },
+  hoja(el) { abrirHoja(el.dataset.h, { id: el.dataset.id || null }); },
+  cerrar() { cerrarHoja(); },
+  'editar-persona'() { abrirHoja('persona', { id: ui.persona }); },
+  'traer-link'() { traerLink(false); },
+  'quitar-foto'() { hoja.fotoNueva = null; hoja.quitarFoto = true; pintarFoto(); },
+  entregado(el) {
+    const r = regaloDe(el.dataset.id); if (!r) return;
+    guardarRegaloCambio(Object.assign({}, r, { estado: 'entregado', entregado: hoy() }), 'entregado');
+    cerrarHoja(); avisar('Regalo entregado', r.titulo);
+  },
+  recibido(el) {
+    const r = regaloDe(el.dataset.id); if (!r) return;
+    guardarRegaloCambio(Object.assign({}, r, { estado: 'recibido', recibido: hoy(), anio: r.anio || anioActual() }), 'recibido');
+    cerrarHoja(); avisar('Marcado como recibido', r.titulo);
+  },
+  estado(el) {
+    const r = regaloDe(el.dataset.id); if (!r) return;
+    const v = el.dataset.v;
+    const n = Object.assign({}, r, { estado: v });
+    if (v === 'idea') { n.comprado = null; n.entregado = null; n.recibido = null; }
+    if (v === 'comprado') n.entregado = null;
+    guardarRegaloCambio(n, v === 'idea' ? 'vuelve a idea' : 'sin entregar');
+    abrirHoja('regalo', { id: r.id });
+  },
+  borrar() {
+    const t = hoja.tipo;
+    if (t === 'regalo' || t === 'regalo-editar') {
+      const r = regaloDe(hoja.id || (hoja.regalo && hoja.regalo.id)); if (!r) return cerrarHoja();
+      hacer({ tipo: 'borrarRegalo', ids: [r.id] }, 'elimina «' + r.titulo.slice(0, 40) + '»');
+      quitarFoto(r.foto);
+      cerrarHoja(); avisar('Regalo eliminado', r.titulo);
+      sincronizar(false);
+    } else if (t === 'persona') {
+      const D = datos(), p = C.persona(D, hoja.id); if (!p) return cerrarHoja();
+      const tiene = D.regalos.some((r) => r.persona === p.id);
+      hacer({ tipo: 'borrarPersona', personaId: p.id }, (tiene ? 'oculta a ' : 'elimina a ') + p.nombre);
+      if (ui.persona === p.id) { ui.persona = null; guardarUI(); }
+      cerrarHoja(); avisar(tiene ? p.nombre + ' quedó oculta' : p.nombre + ' eliminada', tiene ? 'Tiene regalos anotados: se conservan' : '');
+    } else if (t === 'ocasion') {
+      const o = C.ocasion(datos(), hoja.id); if (!o) return cerrarHoja();
+      hacer({ tipo: 'borrarOcasion', ocasionId: o.id }, 'elimina la ocasión ' + o.nombre);
+      cerrarHoja(); avisar('Ocasión eliminada', 'Sus regalos quedaron sin ocasión');
+    }
+  },
+  pref(el) { prefs[el.dataset.k] = el.dataset.v; guardarLS(CL.prefs, prefs); aplicarPrefs(); render(); },
+  actualizar() { sincronizar(true).then(() => avisar(sync.error ? 'No se pudo actualizar' : 'Al día', sync.error || 'Datos traídos desde GitHub')); },
+  desconectar() { llave = null; guardarLS(CL.llave, null); sync = { at: 0 }; guardarLS(CL.sync, sync); render(); avisar('iPhone desconectado'); },
+  'enlace-crear'() { hacer({ tipo: 'compartir', compartir: { activo: true, token: nuevoToken() } }, 'crea el enlace para compartir'); avisar('Enlace creado', 'Funciona en cuanto se guarda en GitHub'); },
+  'enlace-cambiar'() { hacer({ tipo: 'compartir', compartir: { activo: true, token: nuevoToken() } }, 'cambia el enlace para compartir'); avisar('Enlace cambiado', 'El anterior ya no funciona'); },
+  'enlace-desactivar'() { hacer({ tipo: 'compartir', compartir: { activo: false } }, 'desactiva el enlace para compartir'); avisar('Enlace desactivado'); },
+  'enlace-copiar'() { copiarTexto(enlace(), () => avisar('Enlace copiado')); },
+  'enlace-compartir'() {
+    const D = datos(), url = enlace();
+    if (navigator.share) navigator.share({ title: 'Ideas de regalo', text: 'Mis ideas de regalo, por si te sirven:', url }).catch(() => {});
+    else copiarTexto(url, () => avisar('Enlace copiado', 'Este navegador no permite compartir directamente'));
+  },
+  respaldo() { copiarTexto(C.respaldo(datos()), () => avisar('Respaldo copiado', 'Pégalo en Notas para guardarlo')); },
+  importar() {
+    const r = hoja.respaldo;
+    hacer({ tipo: 'reemplazar', datos: r.datos }, 'trae un respaldo');
+    cerrarHoja();
+    const t = document.querySelector('form[data-f="importar"] textarea'); if (t) t.value = '';
+    avisar('Respaldo traído', r.resumen);
+  },
+};
+
+const FORMULARIOS = {
+  async conectar(f) {
+    const codigo = String(f.codigo.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const err = $('errConectar');
+    const mostrar = (m) => { err.textContent = m; err.hidden = !m; };
+    if (codigo.length !== 8) { mostrar('El código tiene 8 letras y números.'); return; }
+    mostrar('');
+    const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Conectando…';
+    try {
+      const r = await fetch(API + '/api/emparejar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Error ' + r.status);
+      if (d.tipo !== 'dispositivo') throw new Error('Ese código es de tipo «' + d.tipo + '». Crea uno de tipo «dispositivo».');
+      llave = { llave: d.llave, nombre: d.nombre, id: d.id };
+      guardarLS(CL.llave, llave);
+      sync = { at: 0 };
+      await sincronizar(true);
+      render();
+      avisar('iPhone conectado', sync.error || 'Los regalos se guardan en GitHub');
+    } catch (e) {
+      mostrar(e.message === 'Failed to fetch' || e.message === 'Load failed' ? 'Sin conexión con domesticas-api. Revisa la señal e intenta de nuevo.' : e.message);
+      b.disabled = false; b.textContent = 'Conectar este iPhone';
+    }
+  },
+  async regalo(f) {
+    const D = datos(), h = hoy(), antes = hoja.regalo;
+    const v = (n) => { const x = f.querySelector(`input[name="${n}"]:checked`); return x ? x.value : null; };
+    const persona = v('persona'), estado = v('estado') || 'idea', oc = v('ocasion') || 'ninguna';
+    const fecha = f.fecha.value;
+    const r = Object.assign({}, antes, {
+      persona, estado, ocasion: oc,
+      titulo: f.titulo.value.trim(), tienda: f.tienda.value.trim(), url: f.url.value.trim(), nota: f.nota.value.trim(),
+      precio: C.precioDe(f.precio.value),
+    });
+    if (f.precio.value.trim() && r.precio == null) return errorHoja('Escribe el precio en pesos, sin decimales (ej. 24.990).');
+    if (r.url && !/^https?:\/\//i.test(r.url)) r.url = 'https://' + r.url;
+    r.comprado = C.esCompra(r) ? (C.esFecha(fecha) ? fecha : null) : null;
+    r.recibido = estado === 'recibido' ? (C.esFecha(fecha) ? fecha : h) : null;
+    r.entregado = estado === 'entregado' ? antes.entregado || h : null;
+    const anioSel = v('anio');
+    r.anio = oc === 'ninguna' ? +((r.comprado || r.recibido || r.creado || h).slice(0, 4)) : +(anioSel || C.anioSugerido(D, persona, oc, h));
+    if (r.comprado && r.comprado > h) return errorHoja('La fecha de compra no puede ser futura.');
+    const error = C.revisarRegalo(D, r);
+    if (error) return errorHoja(error);
+    // Foto: la nueva se guarda en el iPhone y se sube a GitHub; la anterior se borra
+    if (hoja.fotoNueva) {
+      const id = C.nuevoId('f');
+      try { await FOTOS.guardar({ id, tipo: hoja.fotoNueva.tipo, datos: hoja.fotoNueva.datos, subida: false }); }
+      catch (e) { return errorHoja('No se pudo guardar la foto en este iPhone.'); }
+      enMemoria.set(id, urlFoto(hoja.fotoNueva));
+      if (antes.foto) quitarFoto(antes.foto);
+      r.foto = id;
+    } else if (hoja.quitarFoto && antes.foto) { quitarFoto(antes.foto); r.foto = null; }
+    const nuevo = hoja.tipo === 'regalo-nuevo';
+    guardarRegaloCambio(r, nuevo ? (estado === 'idea' ? 'idea' : C.ESTADOS[estado].toLowerCase()) + ' para ' + (C.persona(D, persona) || {}).nombre : 'edita');
+    cerrarHoja();
+    avisar(nuevo ? (estado === 'idea' ? 'Idea guardada' : 'Regalo guardado') : 'Cambios guardados', r.titulo);
+  },
+  comprar(f) {
+    const D = datos(), h = hoy(), r = D.regalos.find((x) => x.id === hoja.id);
+    if (!r) return cerrarHoja();
+    const v = (n) => { const x = f.querySelector(`input[name="${n}"]:checked`); return x ? x.value : null; };
+    const precio = C.precioDe(f.precio.value);
+    if (f.precio.value.trim() && precio == null) return errorHoja('Escribe el precio en pesos, sin decimales (ej. 24.990).');
+    if (!C.esFecha(f.fecha.value) || f.fecha.value > h) return errorHoja('Indica una fecha de compra que no sea futura.');
+    const oc = v('ocasion') || r.ocasion;
+    const n = Object.assign({}, r, { estado: f.entregado.checked ? 'entregado' : 'comprado', precio, comprado: f.fecha.value, entregado: f.entregado.checked ? h : null, ocasion: oc,
+      anio: oc === 'ninguna' ? +f.fecha.value.slice(0, 4) : +(v('anio') || C.anioSugerido(D, r.persona, oc, h)) });
+    guardarRegaloCambio(n, 'comprado');
+    cerrarHoja(); avisar('Compra guardada', precio ? C.pesos(precio) + ' · ' + n.titulo : n.titulo);
+  },
+  persona(f) {
+    const D = datos(), nueva = hoja.tipo === 'persona-nueva';
+    const nombre = f.nombre.value.trim();
+    if (!nombre) return errorHoja('Escribe el nombre.');
+    const dia = +f.dia.value, mes = +f.mes.value;
+    let cumple = null;
+    if (dia || mes) {
+      cumple = String(mes).padStart(2, '0') + '-' + String(dia).padStart(2, '0');
+      if (!dia || !mes || !C.esDiaMes(cumple)) return errorHoja('Revisa el día y el mes del cumpleaños.');
+    }
+    const p = nueva ? { id: C.nuevoId('p'), nombre, tipo: 'persona', cumple, presupuesto: null, oculta: false } : Object.assign({}, C.persona(D, hoja.id), { nombre, cumple });
+    if (p.tipo !== 'yo') {
+      const anual = f.anual ? C.precioDe(f.anual.value) : null;
+      if (f.anual && f.anual.value.trim() && anual == null) return errorHoja('Escribe el presupuesto en pesos, sin decimales.');
+      const ocasiones = {};
+      for (const o of D.ocasiones) {
+        const i = f.querySelector(`input[name="po-${o.id}"]`); if (!i || !i.value.trim()) continue;
+        const x = C.precioDe(i.value); if (x == null) return errorHoja('Revisa el presupuesto de ' + o.nombre + '.');
+        ocasiones[o.id] = x;
+      }
+      p.presupuesto = anual || Object.keys(ocasiones).length ? { anual, ocasiones } : null;
+      if (f.oculta) p.oculta = f.oculta.checked;
+    }
+    if (D.personas.some((x) => x.id !== p.id && x.nombre.toLowerCase() === nombre.toLowerCase() && !x.oculta)) return errorHoja('Ya hay una persona con ese nombre.');
+    hacer({ tipo: 'guardarPersona', persona: p }, (nueva ? 'agrega a ' : 'actualiza a ') + nombre);
+    cerrarHoja(); avisar(nueva ? 'Persona agregada' : 'Cambios guardados', nombre);
+  },
+  ocasion(f) {
+    const D = datos(), nueva = hoja.tipo === 'ocasion-nueva';
+    const nombre = f.nombre.value.trim();
+    if (!nombre) return errorHoja('Escribe el nombre de la ocasión.');
+    const antes = nueva ? null : C.ocasion(D, hoja.id);
+    const o = nueva ? { id: C.nuevoId('o'), nombre, fecha: { tipo: 'ninguna' }, para: null } : Object.assign({}, antes, { nombre });
+    if (!C.FIJAS.includes(o.id)) {
+      const tipo = (f.querySelector('input[name="tipo"]:checked') || {}).value || 'ninguna';
+      if (tipo === 'fija') {
+        const dia = +f.dia.value, mes = +f.mes.value;
+        if (!dia || !mes || !C.esDiaMes(String(mes).padStart(2, '0') + '-' + String(dia).padStart(2, '0'))) return errorHoja('Elige el día y el mes.');
+        o.fecha = { tipo, dia, mes };
+      } else if (tipo === 'semana') o.fecha = { tipo, n: +f.n.value, dia: +f.ds.value, mes: +f.ms.value };
+      else o.fecha = { tipo: 'ninguna' };
+      const para = Array.from(f.querySelectorAll('input[name="para"]:checked')).map((x) => x.value);
+      o.para = para.length ? para : null;
+    }
+    if (D.ocasiones.some((x) => x.id !== o.id && x.nombre.toLowerCase() === nombre.toLowerCase())) return errorHoja('Ya hay una ocasión con ese nombre.');
+    hacer({ tipo: 'guardarOcasion', ocasion: o }, (nueva ? 'agrega la ocasión ' : 'actualiza la ocasión ') + nombre);
+    cerrarHoja(); avisar(nueva ? 'Ocasión agregada' : 'Cambios guardados', nombre);
+  },
+  'nombre-lista'(f) {
+    const nombre = f.nombre.value.trim().slice(0, 40) || 'Pablo';
+    hacer({ tipo: 'compartir', compartir: { nombre } }, 'nombre de la lista: ' + nombre);
+    avisar('Nombre guardado', nombre);
+  },
+  importar(f) {
+    const err = $('errImportar');
+    const r = C.leerRespaldo(f.texto.value);
+    if (r.error) { err.textContent = r.error; err.hidden = false; return; }
+    err.hidden = true;
+    abrirHoja('importar', { respaldo: r });
+  },
+};
+
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-a]');
+  if (!el) return;
+  if (el.tagName === 'A') ev.preventDefault();
+  if (el.dataset.confirmar && !el.dataset.armado) {
+    el.dataset.armado = '1'; el.dataset.texto = el.innerHTML;
+    const strong = el.querySelector('strong');
+    if (strong) strong.textContent = el.dataset.confirmar; else el.textContent = el.dataset.confirmar;
+    setTimeout(() => { if (el.isConnected && el.dataset.armado) { el.innerHTML = el.dataset.texto; delete el.dataset.armado; } }, 4000);
+    return;
+  }
+  const f = ACCIONES[el.dataset.a];
+  if (f) f(el, ev);
+});
+document.addEventListener('submit', (ev) => {
+  const f = ev.target.closest('form[data-f]');
+  if (!f) return;
+  ev.preventDefault();
+  const fn = FORMULARIOS[f.dataset.f];
+  if (fn) fn(f);
+});
+// Cambios dentro de las hojas: foto elegida, estados según la persona, año según la ocasión, tipo de fecha
+async function alCambiarCampo(ev) {
+  const t = ev.target, f = t.closest('#hoja form');
+  if (!f || !hoja) return;
+  const D = datos(), h = hoy();
+  if (t.id === 'archivoFoto' && ev.type === 'change' && t.files && t.files[0]) {
+    try { hoja.fotoNueva = await comprimir(t.files[0]); hoja.quitarFoto = false; pintarFoto(); }
+    catch (e) { avisar('No se pudo usar esa foto', e.message, true); }
+    t.value = '';
+    return;
+  }
+  if (t.name === 'url' && ev.type === 'change' && !f.titulo.value.trim()) { traerLink(true); return; }
+  const v = (n) => { const x = f.querySelector(`input[name="${n}"]:checked`); return x ? x.value : null; };
+  if (f.dataset.f === 'regalo' && (t.name === 'persona' || t.name === 'estado' || t.name === 'ocasion')) {
+    const pid = v('persona') || 'flor';
+    if (t.name === 'persona') {
+      if (hoja.tipo === 'regalo-nuevo') f.querySelector('h2').textContent = C.esYo(D, pid) ? 'Nueva idea para mí' : 'Nuevo regalo para ' + (C.persona(D, pid) || {}).nombre;
+      const est = v('estado') || 'idea', ops = C.estadosDe(D, pid);
+      const nuevo = ops.includes(est) ? est : est === 'idea' ? 'idea' : C.esYo(D, pid) ? 'recibido' : 'comprado';
+      $('chipsEstado').innerHTML = radios('estado', estadosOps(D, pid), nuevo);
+    }
+    const est = v('estado') || 'idea';
+    $('campoFecha').hidden = est === 'idea';
+    $('etiquetaFecha').textContent = est === 'recibido' ? 'Fecha en que llegó' : 'Fecha de compra';
+    const oc = v('ocasion') || 'ninguna';
+    $('campoAnio').hidden = oc === 'ninguna';
+    if (t.name !== 'estado' && hoja.tipo === 'regalo-nuevo') { const s = C.anioSugerido(D, pid, oc, h); $('chipsAnio').innerHTML = radios('anio', aniosOps(s), s); }
+  }
+  if (f.dataset.f === 'comprar' && t.name === 'ocasion') {
+    const r = D.regalos.find((x) => x.id === hoja.id), oc = v('ocasion');
+    $('campoAnio').hidden = oc === 'ninguna';
+    if (r) { const s = C.anioSugerido(D, r.persona, oc, h); $('chipsAnio').innerHTML = radios('anio', aniosOps(s), s); }
+  }
+  if (f.dataset.f === 'ocasion' && t.name === 'tipo') {
+    f.querySelectorAll('[data-grupo]').forEach((g) => { g.hidden = g.dataset.grupo !== t.value; });
+  }
+}
+document.addEventListener('change', alCambiarCampo);
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') cerrarHoja(); });
+
+/* ---------- Pintar ---------- */
+const PESTANAS = [['inicio', 'regalo', 'Regalos'], ['fechas', 'calendario', 'Fechas'], ['ajustes', 'ajustes', 'Ajustes']];
+function cabecera() {
+  const D = datos(), h = hoy();
+  if (ui.tab === 'inicio' && ui.persona && C.persona(D, ui.persona)) {
+    const p = C.persona(D, ui.persona);
+    return `<div><button class="c-volver" data-a="volver">${ico('chevIzq', 22)}Regalos</button><h1>${esc(p.tipo === 'yo' ? 'Mis ideas' : p.nombre)}</h1></div><div class="d-acciones"><button class="d-boton-circular" data-a="editar-persona" aria-label="Editar ${esc(p.nombre)}">${ico('lapiz', 20)}</button></div>`;
+  }
+  const t = { inicio: [cap1(C.nombreDia(h)) + ' ' + C.fechaLarga(h, h), 'Regalos'], fechas: ['Cumpleaños y ocasiones', 'Fechas'], ajustes: ['Regalos ' + C.VERSION, 'Ajustes'] }[ui.tab];
+  return `<div><span class="d-antetitulo">${t[0]}</span><h1>${t[1]}</h1></div><div class="d-acciones"><button class="d-boton-circular" data-a="ayuda" aria-label="Ayuda">${ico('ayuda', 20)}</button></div>`;
+}
+function render() {
+  if (!['inicio', 'fechas', 'ajustes'].includes(ui.tab)) ui.tab = 'inicio';
+  const D = datos();
+  if (ui.persona && !C.persona(D, ui.persona)) ui.persona = null;
+  $('cabecera').innerHTML = cabecera();
+  $('vista').innerHTML = ui.tab === 'fechas' ? vistaFechas() : ui.tab === 'ajustes' ? vistaAjustes() : vistaInicio();
+  const p = ui.persona && C.persona(D, ui.persona);
+  $('barraSup').textContent = ui.tab === 'inicio' && p ? (p.tipo === 'yo' ? 'Mis ideas' : p.nombre) : { inicio: 'Regalos', fechas: 'Fechas', ajustes: 'Ajustes' }[ui.tab];
+  $('pestanas').innerHTML = PESTANAS.map(([id, ic, t]) => `<button data-a="tab" data-t="${id}"${ui.tab === id ? ' aria-current="page"' : ''}>${ico(ic)}${t}</button>`).join('');
+  cargarFotos($('vista'));
+}
+function aplicarPrefs() {
+  const oscuro = prefs.tema === 'oscuro' || (prefs.tema !== 'claro' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', oscuro ? 'dark' : 'light');
+  if (prefs.vidrio === 'tintado') document.body.setAttribute('data-vidrio', 'tintado'); else document.body.removeAttribute('data-vidrio');
+  // Skin: solo cambia el aspecto (bloque D27:SKINS). Con «tinta», la barra de estado toma el color del papel.
+  if (prefs.skin && prefs.skin !== 'vidrio') document.documentElement.setAttribute('data-skin', prefs.skin); else document.documentElement.removeAttribute('data-skin');
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+    if (!m.dataset.vidrio) m.dataset.vidrio = m.content;
+    m.content = prefs.skin === 'tinta' ? (/dark/.test(m.media) ? '#0d0d0c' : '#efede6') : m.dataset.vidrio;
+  });
+}
+
+/* ---------- Arranque ---------- */
+document.querySelector('.d-barra-pie [data-a="nuevo"]').innerHTML = ico('mas', 22, 2.4);
+aplicarPrefs();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { aplicarPrefs(); });
+render();
+releerSiHaceFalta();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (!hoja) render(); releerSiHaceFalta(); buscarVersionNueva(); } });
+
+// Actualización sin reinstalar: al abrir o volver a Regalos se compara la versión publicada con la que está corriendo.
+// Si cambió, se recarga la página (los cambios sin guardar quedan en la cola del iPhone). Una vez por versión, para
+// no recargar en círculo si GitHub Pages todavía entrega la copia anterior.
+async function buscarVersionNueva() {
+  try {
+    const t = await (await fetch('calculos.js?v=' + Date.now(), { cache: 'no-store' })).text();
+    const m = /VERSION = '([^']+)'/.exec(t);
+    if (!m || m[1] === C.VERSION || sessionStorage.getItem('reg27.recargada') === m[1]) return;
+    const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+    if (reg) await reg.update().catch(() => {});
+    const escribiendo = document.activeElement && document.activeElement.matches('input, textarea, select');
+    if (hoja || escribiendo) return;   // se actualiza la próxima vez
+    sessionStorage.setItem('reg27.recargada', m[1]);
+    location.reload();
+  } catch (e) {}
+}
+buscarVersionNueva();
+window.addEventListener('online', () => sincronizar(false));
+setInterval(() => { if (document.visibilityState === 'visible' && !hoja) render(); }, 60000);
+let ultimoY = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY, ver = y > 46;
+  if (ver !== ultimoY) { $('barraSup').classList.toggle('ver', ver); ultimoY = ver; }
+}, { passive: true });
+
+// Sin zoom con los dedos en la app instalada
+['gesturestart', 'gesturechange', 'gestureend'].forEach((t) => document.addEventListener(t, (e) => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d92a66"/><stop offset="1" stop-color="#9c1247"/></linearGradient>
+ <radialGradient id="r" cx=".22" cy=".12" r=".75"><stop offset="0" stop-color="#ff8fb3" stop-opacity=".75"/><stop offset="1" stop-color="#ff8fb3" stop-opacity="0"/></radialGradient>
+ <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="#fff" stop-opacity=".78"/></linearGradient>
+ <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
+ <filter id="s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#6e0c32" flood-opacity=".55"/></filter>
+ <clipPath id="c"><rect width="1024" height="1024" rx="236"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+ <rect width="1024" height="1024" fill="url(#g)"/>
+ <rect width="1024" height="1024" fill="url(#r)"/>
+ <rect x="6" y="6" width="1012" height="1012" rx="230" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="12"/>
+
+ <circle cx="512" cy="520" r="300" fill="none" stroke="url(#b)" stroke-width="54" stroke-linecap="round" stroke-dasharray="1400 485" transform="rotate(-80 512 520)"/>
+ <g filter="url(#s)">
+  <!-- Moño -->
+  <path d="M512 402 C 470 300 340 268 352 346 C 360 396 446 404 512 402 Z" fill="url(#f)"/>
+  <path d="M512 402 C 554 300 684 268 672 346 C 664 396 578 404 512 402 Z" fill="url(#f)"/>
+  <path d="M512 402 C 470 300 340 268 352 346 C 360 396 446 404 512 402 Z M512 402 C 554 300 684 268 672 346 C 664 396 578 404 512 402 Z" fill="none" stroke="url(#rim)" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Caja y tapa -->
+  <path d="M300 520 H724 V722 Q724 762 684 762 H340 Q300 762 300 722 Z" fill="url(#f)"/>
+  <path d="M300 520 H724 V722 Q724 762 684 762 H340 Q300 762 300 722 Z" fill="none" stroke="url(#rim)" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="266" y="404" width="492" height="120" rx="32" fill="url(#f)"/>
+  <rect x="266" y="404" width="492" height="120" rx="32" fill="none" stroke="url(#rim)" stroke-width="8"/>
+  <!-- Cinta -->
+  <rect x="477" y="404" width="70" height="358" fill="#9c1247" fill-opacity=".34"/>
+  <rect x="300" y="524" width="424" height="14" fill="#9c1247" fill-opacity=".16"/>
+ </g>
+</g>
+</svg>
