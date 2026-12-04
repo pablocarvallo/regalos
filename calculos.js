@@ -7,7 +7,7 @@
 // listas de deseos de las demás (lo que cada una anota para sí misma), marcadas «tomada» si otra persona ya decidió
 // regalarla. Los nombres de las personas son solo de cada teléfono: el sistema usa siempre los códigos.
 
-export const VERSION = '2.0.0';
+export const VERSION = '2.1.0';
 
 /* ---------- Fechas: claves «AAAA-MM-DD» en la hora del iPhone (Chile) ---------- */
 const pad = (n) => (n < 10 ? '0' : '') + n;
@@ -43,7 +43,8 @@ export const NOMBRES = { pablo: 'Pablo', flor: 'Flor', piti: 'Piti', emi: 'Emi' 
 //   fecha: { tipo: 'cumple' | 'fija' (dia, mes) | 'semana' (n, dia, mes) | 'ninguna' }
 // mios:   { regalos: [...], presupuestos: { código: { anual, ocasiones: { id: monto } } } }
 // regalo: { id, persona, titulo, tienda, url, precio, foto, ocasion, anio, estado, creado, comprado, entregado, recibido,
-//           nota, origen: { autor, id } | null }   origen: la idea de la lista de deseos de otra persona que se regala
+//           nota, lugar, origen: { autor, id } | null }   origen: la idea de la lista de deseos de otra persona que se regala
+//   lugar: dónde queda guardado el regalo comprado (cajón, bodega…); opcional, solo texto
 //   estado: 'idea' | 'comprado' | 'entregado' (para otra persona) o 'idea' | 'recibido' (para uno mismo)
 // deseo (de otra persona, solo lectura): { id, autor, persona, titulo, tienda, url, precio, foto, ocasion, anio, nota, tomada }
 export const OCASIONES = [
@@ -263,6 +264,8 @@ const porFecha = (k) => (a, b) => String(b[k] || b.creado || '').localeCompare(S
 export function ideas(d, personaId) { return regalosDe(d, personaId).filter((r) => r.estado === 'idea').sort(porFecha('creado')); }
 export function compras(d, personaId, anio) { return regalosDe(d, personaId).filter((r) => esCompra(r) && anioDe(r) === anio).sort(porFecha('comprado')); }
 export function recibidos(d, personaId, anio) { return regalosDe(d, personaId).filter((r) => r.estado === 'recibido' && anioDe(r) === anio).sort(porFecha('recibido')); }
+// Regalos comprados o entregados para otras personas, del más reciente al más antiguo (la pestaña «Comprados»)
+export function comprados(d) { return (d.regalos || []).filter((r) => esCompra(r) && !esYo(d, r.persona)).sort(porFecha('comprado')); }
 export function porEntregar(d) { return (d.regalos || []).filter((r) => r.estado === 'comprado' && !esYo(d, r.persona)).sort((a, b) => String(a.comprado || '').localeCompare(String(b.comprado || ''))); }
 
 /* ---------- Cambios ---------- */

@@ -23,6 +23,8 @@ Internamente cada persona es un código fijo: `pablo`, `flor`, `piti` y `emi`. N
 - **Regalos**: lo que he gastado en el año, avisos de fechas cercanas sin regalo comprado, una tarjeta por persona y
   «Por entregar». Al tocar a otra persona: **Quiere** (su lista de deseos), **Mis ideas** para ella y **Compras** del
   año, con el gasto por ocasión y mi presupuesto. Al tocar «Yo»: mis ideas (las ven los demás) y lo recibido.
+- **Comprados**: los regalos ya comprados o entregados para otras personas, con para quién es, el motivo (la ocasión) y
+  dónde quedan guardados («Dónde queda guardado»: cajón, bodega…). Se anota al comprar o al editar el regalo.
 - **Fechas**: cumpleaños y ocasiones de los próximos 12 meses con los días que faltan. Nadie se regala a sí mismo: el
   Día de la Madre (para Flor) no le aparece a Flor. Ámbar a 14 días sin regalo comprado; rojo a 7.
 - **Ajustes**: conexión, links de la familia (solo Pablo), nombres, cumpleaños, mis presupuestos, ocasiones, apariencia
@@ -70,6 +72,8 @@ Cada cambio se aplica al tiro en pantalla y queda en una cola en el teléfono ha
 - Al publicar, subir `VERSION` en `calculos.js` y `CACHE` en `sw.js`.
 
 ## Versiones
+
+- **2.1.0**: pestaña Comprados y campo «Dónde queda guardado» en los regalos comprados.
 
 - **2.0.0** (30 nov 2026): Regalos en familia. Links personales, listas de deseos compartidas, «Lo regalo yo»,
   cumpleaños y ocasiones comunes, nombres por teléfono. Se quita el enlace público de solo lectura.

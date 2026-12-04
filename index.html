@@ -1071,6 +1071,30 @@ function vistaFechas() {
   return html;
 }
 
+/* ---------- Comprados ---------- */
+// Lista de los regalos comprados o entregados para otras personas: para quién, el motivo (la ocasión) y dónde quedan
+function filaCompra(D, r) {
+  const oc = C.nombreOcasion(D, r) || 'Sin ocasión';
+  const lugar = String(r.lugar || '').trim();
+  const valor = (r.precio ? C.pesos(r.precio) : '<small>Sin precio</small>') + chipEstado(r);
+  return `<li><button class="d-fila c-fila c-regalo" data-a="ver" data-id="${esc(r.id)}">${miniatura(r)}<span class="d-texto"><strong class="c-dos-lineas">${esc(r.titulo)}</strong><span>Para ${esc(nombreDe(D, r.persona))} · ${esc(oc)}</span><span>${lugar ? 'Guardado en ' + esc(lugar) : '<em>Sin lugar anotado</em>'}</span></span><span class="d-valor">${valor}</span></button></li>`;
+}
+function vistaComprados() {
+  if (!llave) return bienvenida();
+  const D = datos();
+  if (!D) return cargando();
+  const xs = C.comprados(D);
+  const pagado = xs.reduce((s, r) => s + (r.precio > 0 ? r.precio : 0), 0);
+  const sinLugar = xs.filter((r) => !String(r.lugar || '').trim()).length;
+  let html = heroe('Regalos comprados', xs.length + ' ' + C.plural(xs.length, 'regalo', 'regalos'), [['Pagado', C.pesos(pagado)], ['Sin lugar anotado', sinLugar]]);
+  html += seccion('Del más reciente');
+  html += xs.length ? '<ul class="d-lista d-vidrio c-lista-regalos">' + xs.map((r) => filaCompra(D, r)).join('') + '</ul>'
+    : '<p class="c-texto" style="margin-top:0">Todavía no hay regalos comprados. Al marcar una idea como comprada, aparece aquí.</p>';
+  html += '<p class="c-nota">Cada regalo muestra para quién es, el motivo (la ocasión) y dónde quedó guardado. Toca uno para cambiar el lugar.</p>';
+  html += estadoSync();
+  return html;
+}
+
 /* ---------- Ajustes ---------- */
 function formCodigo() {
   return '<div class="d-vidrio c-tarjeta"><form data-f="conectar"><label class="c-campo"><span>Código de 8 letras y números</span><input type="text" name="codigo" class="c-codigo" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABCD2345" required></label>' +
@@ -1178,6 +1202,7 @@ function formRegalo(D, h) {
     `<label class="c-campo" id="campoFecha"${r.estado === 'idea' ? ' hidden' : ''}><span id="etiquetaFecha">${r.estado === 'recibido' ? 'Fecha en que llegó' : 'Fecha de compra'}</span><input type="date" name="fecha" max="${h}" value="${esc(fecha || h)}"></label>` +
     `<fieldset class="c-campo"><legend>Ocasión</legend>${radios('ocasion', D.ocasiones.map((o) => [o.id, o.nombre]), C.ocasion(D, r.ocasion) ? r.ocasion : 'ninguna')}</fieldset>` +
     `<fieldset class="c-campo" id="campoAnio"${r.ocasion === 'ninguna' ? ' hidden' : ''}><legend>Año de la ocasión</legend><div id="chipsAnio">${radios('anio', aniosOps(anio), anio)}</div></fieldset>` +
+    `<label class="c-campo" id="campoLugar"${C.esCompra(r) ? '' : ' hidden'}><span>Dónde queda guardado</span><input type="text" name="lugar" maxlength="80" autocomplete="off" value="${esc(r.lugar || '')}" placeholder="Ej. Cajón del living, bodega"></label>` +
     `<label class="c-campo"><span>Nota (opcional)</span><textarea name="nota" maxlength="600" placeholder="Talla, color, modelo…">${esc(r.nota || '')}</textarea></label>` +
     (yo ? '<p class="c-nota-campo">Lo que anotas para ti lo ven las otras tres personas, con la nota.</p>' : pid ? '<p class="c-nota-campo">Lo que anotas para otra persona solo lo ves tú.</p>' : '') +
     pie(nuevo ? 'Guardar' : 'Guardar cambios', nuevo ? '' : borrarBtn('regalo')) + '</form>';
@@ -1205,7 +1230,7 @@ function detalleRegalo(D, h) {
     `<h2>${esc(r.titulo)}</h2><p>${esc(nombrePara(D, r.persona))}${oc ? ' · ' + esc(oc) : ''}${r.tienda ? ' · ' + esc(r.tienda) : ''}</p>` +
     `<div class="c-precio-detalle">${r.precio ? C.pesos(r.precio) : '<span style="font-size:20px;color:var(--tinta-2)">Sin precio</span>'}</div>` +
     `<div class="c-chips-detalle">${chipEstado(r)}${r.origen ? `<span class="d-chip d-chip--sin-punto">De la lista de ${esc(nombreDe(D, r.origen.autor))}</span>` : ''}</div>` + (fechas.length ? `<p>${esc(cap1(fechas.join(' y ')))}.</p>` : '') +
-    (r.nota ? `<p class="c-nota-detalle">${esc(r.nota)}</p>` : '') + `<p>${esc(quien)}</p>` +
+    (r.nota ? `<p class="c-nota-detalle">${esc(r.nota)}</p>` : '') + (r.lugar ? `<p>Guardado en ${esc(r.lugar)}.</p>` : '') + `<p>${esc(quien)}</p>` +
     `<div class="c-pila">${acc}<button type="button" class="d-boton c-boton-peligro" data-a="borrar" data-confirmar="Toca de nuevo para eliminar">Eliminar</button>${cerrarBtn}</div>`;
 }
 function detalleDeseo(D, h) {
@@ -1234,6 +1259,7 @@ function formComprar(D, h) {
     `<label class="c-campo"><span>Fecha de compra</span><input type="date" name="fecha" max="${h}" value="${h}"></label>` +
     `<fieldset class="c-campo"><legend>Ocasión</legend>${radios('ocasion', D.ocasiones.map((o) => [o.id, o.nombre]), C.ocasion(D, r.ocasion) ? r.ocasion : 'ninguna')}</fieldset>` +
     `<fieldset class="c-campo" id="campoAnio"${r.ocasion === 'ninguna' ? ' hidden' : ''}><legend>Año de la ocasión</legend><div id="chipsAnio">${radios('anio', aniosOps(anio), anio)}</div></fieldset>` +
+    `<label class="c-campo"><span>Dónde queda guardado</span><input type="text" name="lugar" maxlength="80" autocomplete="off" value="${esc(r.lugar || '')}" placeholder="Ej. Cajón del living, bodega"></label>` +
     `<label class="c-interruptor"><span>Ya lo entregué<small>Queda como entregado hoy</small></span><input type="checkbox" name="entregado"></label>` +
     pie('Guardar compra') + '</form>';
 }
@@ -1308,6 +1334,7 @@ function ayuda() {
     '<h3>Lo regalo yo</h3><p>En la lista de lo que alguien quiere, toca una idea y «Lo regalo yo»: queda en tus ideas para esa persona y los demás ven que ya la regala alguien, sin saber quién. La persona que la pidió no se entera.</p>' +
     '<h3>Ideas y compras</h3><p>Anota una idea con su foto, link, tienda y precio. Cuando la compras, márcala como comprada con el precio pagado: desde ahí suma a lo que has gastado en esa persona. Al darla, márcala como entregada.</p>' +
     '<h3>Traer datos del link</h3><p>Pega el link del producto y toca «Traer»: se buscan la foto, el nombre y el precio en la página. Algunas tiendas no lo permiten; en ese caso elige la foto desde la galería o toma una captura.</p>' +
+    '<h3>Regalos comprados</h3><p>En la pestaña Comprados están los regalos que ya compraste para otras personas, con el motivo (la ocasión) y dónde quedaron guardados. Ese lugar se anota al marcar la compra o al editar el regalo.</p>' +
     '<h3>Totales y presupuestos</h3><p>Cada regalo pertenece al año de su ocasión. Tus totales y presupuestos son solo tuyos.</p>' +
     '<h3>Fechas y nombres</h3><p>Los cumpleaños y las ocasiones son los mismos para toda la familia. Los nombres de las personas los puedes cambiar en Ajustes, pero solo en tu teléfono.</p>' +
     '<div class="c-pila">' + cerrarBtn + '</div>';
@@ -1591,6 +1618,7 @@ const FORMULARIOS = {
       titulo: f.titulo.value.trim(), tienda: f.tienda.value.trim(), url: f.url.value.trim(), nota: f.nota.value.trim(),
       precio: C.precioDe(f.precio.value),
     });
+    if (f.lugar) r.lugar = f.lugar.value.trim();
     if (f.precio.value.trim() && r.precio == null) return errorHoja('Escribe el precio en pesos, sin decimales (ej. 24.990).');
     if (r.url && !/^https?:\/\//i.test(r.url)) r.url = 'https://' + r.url;
     if (r.origen && r.origen.autor !== persona) r.origen = null;   // ya no es la idea de esa lista
@@ -1619,7 +1647,7 @@ const FORMULARIOS = {
     if (f.precio.value.trim() && precio == null) return errorHoja('Escribe el precio en pesos, sin decimales (ej. 24.990).');
     if (!C.esFecha(f.fecha.value) || f.fecha.value > h) return errorHoja('Indica una fecha de compra que no sea futura.');
     const oc = v('ocasion') || r.ocasion;
-    const n = Object.assign({}, r, { estado: f.entregado.checked ? 'entregado' : 'comprado', precio, comprado: f.fecha.value, entregado: f.entregado.checked ? h : null, ocasion: oc,
+    const n = Object.assign({}, r, { estado: f.entregado.checked ? 'entregado' : 'comprado', precio, lugar: f.lugar.value.trim(), comprado: f.fecha.value, entregado: f.entregado.checked ? h : null, ocasion: oc,
       anio: oc === 'ninguna' ? +f.fecha.value.slice(0, 4) : +(v('anio') || C.anioSugerido(D, r.persona, oc, h)) });
     guardarRegaloCambio(n, 'comprado');
     cerrarHoja(); avisar('Compra guardada', precio ? C.pesos(precio) + ' · ' + n.titulo : n.titulo);
@@ -1728,6 +1756,7 @@ async function alCambiarCampo(ev) {
     }
     const est = v('estado') || 'idea';
     $('campoFecha').hidden = est === 'idea';
+    $('campoLugar').hidden = !(est === 'comprado' || est === 'entregado');
     $('etiquetaFecha').textContent = est === 'recibido' ? 'Fecha en que llegó' : 'Fecha de compra';
     const oc = v('ocasion') || 'ninguna';
     $('campoAnio').hidden = oc === 'ninguna';
@@ -1746,24 +1775,24 @@ document.addEventListener('change', alCambiarCampo);
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') cerrarHoja(); });
 
 /* ---------- Pintar ---------- */
-const PESTANAS = [['inicio', 'regalo', 'Regalos'], ['fechas', 'calendario', 'Fechas'], ['ajustes', 'ajustes', 'Ajustes']];
+const PESTANAS = [['inicio', 'regalo', 'Regalos'], ['comprados', 'check', 'Comprados'], ['fechas', 'calendario', 'Fechas'], ['ajustes', 'ajustes', 'Ajustes']];
 function cabecera() {
   const D = datos(), h = hoy();
   if (D && ui.tab === 'inicio' && ui.persona && C.persona(D, ui.persona)) {
     const p = C.persona(D, ui.persona);
     return `<div><button class="c-volver" data-a="volver">${ico('chevIzq', 22)}Regalos</button><h1>${esc(p.tipo === 'yo' ? 'Mis ideas' : p.nombre)}</h1></div><div class="d-acciones"><button class="d-boton-circular" data-a="editar-persona" aria-label="${p.tipo === 'yo' ? 'Mi cumpleaños' : 'Presupuesto para ' + esc(p.nombre)}">${ico(p.tipo === 'yo' ? 'calendario' : 'etiqueta', 20)}</button></div>`;
   }
-  const t = { inicio: [D ? 'Hola, ' + esc(D.miNombre) : cap1(C.nombreDia(h)) + ' ' + C.fechaLarga(h, h), 'Regalos'], fechas: ['Cumpleaños y ocasiones', 'Fechas'], ajustes: ['Regalos ' + C.VERSION, 'Ajustes'] }[ui.tab];
+  const t = { inicio: [D ? 'Hola, ' + esc(D.miNombre) : cap1(C.nombreDia(h)) + ' ' + C.fechaLarga(h, h), 'Regalos'], comprados: ['Regalos que ya compraste', 'Comprados'], fechas: ['Cumpleaños y ocasiones', 'Fechas'], ajustes: ['Regalos ' + C.VERSION, 'Ajustes'] }[ui.tab];
   return `<div><span class="d-antetitulo">${t[0]}</span><h1>${t[1]}</h1></div><div class="d-acciones"><button class="d-boton-circular" data-a="ayuda" aria-label="Ayuda">${ico('ayuda', 20)}</button></div>`;
 }
 function render() {
-  if (!['inicio', 'fechas', 'ajustes'].includes(ui.tab)) ui.tab = 'inicio';
+  if (!['inicio', 'comprados', 'fechas', 'ajustes'].includes(ui.tab)) ui.tab = 'inicio';
   const D = datos();
   if (ui.persona && (!D || !C.persona(D, ui.persona))) ui.persona = null;
   $('cabecera').innerHTML = cabecera();
-  $('vista').innerHTML = ui.tab === 'fechas' ? vistaFechas() : ui.tab === 'ajustes' ? vistaAjustes() : vistaInicio();
+  $('vista').innerHTML = ui.tab === 'comprados' ? vistaComprados() : ui.tab === 'fechas' ? vistaFechas() : ui.tab === 'ajustes' ? vistaAjustes() : vistaInicio();
   const p = D && ui.persona && C.persona(D, ui.persona);
-  $('barraSup').textContent = ui.tab === 'inicio' && p ? (p.tipo === 'yo' ? 'Mis ideas' : p.nombre) : { inicio: 'Regalos', fechas: 'Fechas', ajustes: 'Ajustes' }[ui.tab];
+  $('barraSup').textContent = ui.tab === 'inicio' && p ? (p.tipo === 'yo' ? 'Mis ideas' : p.nombre) : { inicio: 'Regalos', comprados: 'Comprados', fechas: 'Fechas', ajustes: 'Ajustes' }[ui.tab];
   $('pestanas').innerHTML = PESTANAS.map(([id, ic, t]) => `<button data-a="tab" data-t="${id}"${ui.tab === id ? ' aria-current="page"' : ''}>${ico(ic)}${t}</button>`).join('');
   cargarFotos($('vista'));
 }

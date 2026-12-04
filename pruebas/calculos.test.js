@@ -142,6 +142,19 @@ test('Revisión de un regalo antes de guardarlo', () => {
   assert.match(C.revisarRegalo(d, regalo({ url: 'falabella' })), /https/);
 });
 
+test('Comprados: los de otras personas, del más reciente, con su lugar', () => {
+  const d = vista({ yo: 'pablo', regalos: [
+    { id: 'c1', persona: 'flor', estado: 'comprado', comprado: '2026-11-20', ocasion: 'navidad', lugar: 'Cajón del living' },
+    { id: 'c2', persona: 'piti', estado: 'entregado', comprado: '2026-12-01', ocasion: 'cumple', entregado: '2026-12-02' },
+    { id: 'c3', persona: 'emi', estado: 'idea', comprado: null },
+    { id: 'c4', persona: 'pablo', estado: 'recibido', recibido: '2026-06-01' },
+  ] });
+  const l = C.comprados(d);
+  assert.deepEqual(l.map((r) => r.id), ['c2', 'c1']);
+  assert.equal(l[1].lugar, 'Cajón del living');
+  assert.equal(l[0].lugar, undefined);
+});
+
 test('Precios y tiendas escritos a mano', () => {
   assert.equal(C.precioDe('24.990'), 24990);
   assert.equal(C.precioDe('12,5'), null);
