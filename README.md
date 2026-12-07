@@ -73,6 +73,7 @@ Cada cambio se aplica al tiro en pantalla y queda en una cola en el teléfono ha
 
 ## Versiones
 
+- **2.2.1** (7 dic 2026): en el skin Blanco y negro, la tarjeta principal pasa a ser blanca como las demás, con un borde negro de 4 px (el doble que las otras) y su letra un paso más gruesa; en oscuro, negra con borde blanco. Solo cambia el aspecto.
 - **2.2.0** (7 dic 2026): **Skin Blanco y negro** en Ajustes → Apariencia, junto a Vidrio y Tinta electrónica, que ahora se eligen en una lista con marca: solo blanco y negro, sin grises, bordes negros de 2 px con las esquinas de iOS 27, tarjeta principal negra, cifras grandes en SF Pro Display liviana, estados sin color (punto lleno, punto hueco, pieza invertida o negrita) y fotos en color; en oscuro, todo invertido. Solo cambia el aspecto.
 - **2.1.0**: pestaña Comprados y campo «Dónde queda guardado» en los regalos comprados.
 
