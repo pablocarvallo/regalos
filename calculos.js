@@ -7,7 +7,7 @@
 // listas de deseos de las demás (lo que cada una anota para sí misma), marcadas «tomada» si otra persona ya decidió
 // regalarla. Los nombres de las personas son solo de cada teléfono: el sistema usa siempre los códigos.
 
-export const VERSION = '2.1.0';
+export const VERSION = '2.2.0';
 
 /* ---------- Fechas: claves «AAAA-MM-DD» en la hora del iPhone (Chile) ---------- */
 const pad = (n) => (n < 10 ? '0' : '') + n;
