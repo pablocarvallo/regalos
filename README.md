@@ -2,7 +2,7 @@
 
 App de las apps domésticas para las **ideas y compras de regalos de la familia**: Pablo, Flor, Piti y Emi usan la misma
 app, cada una con su link personal. En la versión de cada persona, «Yo» es ella misma y las otras tres son las demás.
-Diseño Domésticas 27 con acento frambuesa, skins Vidrio y Tinta electrónica. Publicada en
+Diseño Domésticas 27 con acento frambuesa, skins Vidrio, Tinta electrónica y Blanco y negro. Publicada en
 **https://pablocarvallo.github.io/regalos/**.
 
 ## Quién ve qué
@@ -73,6 +73,7 @@ Cada cambio se aplica al tiro en pantalla y queda en una cola en el teléfono ha
 
 ## Versiones
 
+- **2.2.0** (7 dic 2026): **Skin Blanco y negro** en Ajustes → Apariencia, junto a Vidrio y Tinta electrónica, que ahora se eligen en una lista con marca: solo blanco y negro, sin grises, bordes negros de 2 px con las esquinas de iOS 27, tarjeta principal negra, cifras grandes en SF Pro Display liviana, estados sin color (punto lleno, punto hueco, pieza invertida o negrita) y fotos en color; en oscuro, todo invertido. Solo cambia el aspecto.
 - **2.1.0**: pestaña Comprados y campo «Dónde queda guardado» en los regalos comprados.
 
 - **2.0.0** (30 nov 2026): Regalos en familia. Links personales, listas de deseos compartidas, «Lo regalo yo»,
