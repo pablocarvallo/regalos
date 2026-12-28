@@ -162,3 +162,10 @@ test('Precios y tiendas escritos a mano', () => {
   assert.equal(C.tiendaDeUrl('https://articulo.mercadolibre.cl/MLC-123'), 'Mercado Libre');
   assert.equal(C.tiendaDeUrl('https://tiendita.cl/x'), 'Tiendita');
 });
+
+test('Eliminar varios regalos de una vez deja los demás', () => {
+  let m = C.normalizarMios({});
+  for (const id of ['a', 'b', 'c']) m = C.aplicar(m, { id: 'k' + id, tipo: 'guardarRegalo', regalo: regalo({ id }) });
+  m = C.aplicar(m, { id: 'kx', tipo: 'borrarRegalo', ids: ['a', 'c'] });
+  assert.deepEqual(m.regalos.map((r) => r.id), ['b']);
+});

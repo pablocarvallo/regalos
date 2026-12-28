@@ -315,6 +315,13 @@ img:not([src]) { visibility: hidden; }
 .d-chip--acento { color: var(--acento); }
 .d-chip--sin-punto::before { display: none; }
 
+/* Seleccionar y eliminar */
+.c-marca { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--tinta-3); }
+.c-marca--si { background: var(--acento-relleno); color: var(--acento-sobre); box-shadow: none; }
+.c-barra-sel { position: sticky; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 16; display: flex; justify-content: space-between; gap: 10px; margin: 16px 16px 0; padding: 10px; }
+.c-barra-sel .c-mini { min-height: 44px; }
+[data-skin="tinta"] .c-marca--si, [data-skin="bn"] .c-marca--si { background: var(--tinta); color: var(--fondo); }
+
 /* Ocasiones de una persona */
 .c-ocasion .d-texto .c-mini-barra { margin-top: 7px; }
 
@@ -827,6 +834,8 @@ let ui = Object.assign({ tab: 'inicio', persona: null, filtro: 'ideas', anio: nu
 let hoja = null;                             // { tipo, … }
 let enlaces = null;                          // links personales (solo Pablo), solo en memoria
 let memo = null;                             // datos() armado; se borra cuando algo cambia
+let seleccion = null;                        // ids marcados para eliminar (Set) o null fuera del modo selección
+let enPantalla = [];                         // ids de la lista propia que se está mostrando
 
 // De la versión 1.0 (solo de Pablo): lo pendiente pasa a la cola nueva, como cambios de su archivo
 (function desdeVersion1() {
@@ -1110,13 +1119,41 @@ function chipEstado(r) {
   return '<span class="d-chip">Idea</span>';
 }
 const chipDeseo = (x) => (x.mio ? '<span class="d-chip d-chip--positivo">La regalas tú</span>' : x.tomada ? '<span class="d-chip d-chip--aviso">Ya la regala alguien</span>' : '');
+/* ---------- Seleccionar y eliminar ---------- */
+const attrsFila = (r) => (seleccion ? `data-a="marcar" data-id="${esc(r.id)}" aria-pressed="${seleccion.has(r.id)}"` : `data-a="ver" data-id="${esc(r.id)}"`);
+const marca = (r) => (seleccion ? `<span class="c-marca${seleccion.has(r.id) ? ' c-marca--si' : ''}">${seleccion.has(r.id) ? ico('check', 16, 3) : ''}</span>` : '');
+// Deja a la vista solo marcas de lo que está en la lista y devuelve el enlace del título de la sección
+function enlaceSeleccion(rs) {
+  enPantalla = rs.map((r) => r.id);
+  if (!rs.length) seleccion = null;
+  if (seleccion) seleccion = new Set(enPantalla.filter((id) => seleccion.has(id)));
+  return rs.length ? `<a href="#" data-a="seleccionar">${seleccion ? 'Cancelar' : 'Seleccionar'}</a>` : '';
+}
+function accionesSeleccion() {
+  if (!enPantalla.length) return '';
+  const total = enPantalla.length;
+  if (!seleccion) return `<div class="c-acciones"><button class="d-boton c-boton-peligro" data-a="limpiar" data-confirmar="Toca de nuevo para eliminar ${total}">Limpiar lista (${total})</button></div>`;
+  const n = seleccion.size;
+  return `<div class="c-barra-sel d-vidrio"><button class="c-mini c-mini--discreto" data-a="marcar-todo">${n === total ? 'Quitar marcas' : 'Marcar todo'}</button>` +
+    `<button class="c-mini" data-a="borrar-marcados" data-confirmar="Toca de nuevo para eliminar ${n}"${n ? '' : ' disabled'}>Eliminar (${n})</button></div>`;
+}
+function eliminarVarios(ids) {
+  const rs = ids.map(regaloDe).filter(Boolean);
+  if (!rs.length) return;
+  const cuantos = rs.length + ' ' + C.plural(rs.length, 'regalo', 'regalos');
+  seleccion = null;
+  if (!hacer({ tipo: 'borrarRegalo', ids: rs.map((r) => r.id) }, 'elimina ' + cuantos)) return;
+  rs.forEach((r) => quitarFoto(r.foto));
+  avisar(rs.length === 1 ? 'Regalo eliminado' : 'Regalos eliminados', cuantos);
+  sincronizar(false);
+}
 function filaRegalo(D, r, conPersona) {
   const partes = [];
   if (conPersona) partes.push(esc(nombrePara(D, r.persona)));
   if (r.tienda) partes.push(esc(r.tienda));
   const oc = C.nombreOcasion(D, r); if (oc) partes.push(esc(oc));
   const valor = (r.precio ? C.pesos(r.precio) : '<small>Sin precio</small>') + (r.estado !== 'idea' || conPersona ? chipEstado(r) : '');
-  return `<li><button class="d-fila c-fila c-regalo" data-a="ver" data-id="${esc(r.id)}">${miniatura(r)}<span class="d-texto"><strong class="c-dos-lineas">${esc(r.titulo)}</strong><span>${partes.join(' · ') || '&nbsp;'}</span></span><span class="d-valor">${valor}</span></button></li>`;
+  return `<li><button class="d-fila c-fila c-regalo" ${attrsFila(r)}>${marca(r)}${miniatura(r)}<span class="d-texto"><strong class="c-dos-lineas">${esc(r.titulo)}</strong><span>${partes.join(' · ') || '&nbsp;'}</span></span><span class="d-valor">${valor}</span></button></li>`;
 }
 function filaDeseo(D, x) {
   const partes = [];
@@ -1235,14 +1272,15 @@ function vistaPersona() {
       if (filas.length) html += seccion('Por ocasión · ' + a) + '<ul class="d-lista d-vidrio">' + filas.join('') + '</ul>';
     }
     const lista = ui.filtro === 'ideas' ? C.ideas(D, p.id) : yo ? C.recibidos(D, p.id, a) : C.compras(D, p.id, a);
-    html += seccion(ui.filtro === 'ideas' ? (yo ? 'Mis ideas' : 'Mis ideas para ' + esc(p.nombre)) : yo ? 'Recibidos en ' + a : 'Mis compras de ' + a);
+    html += seccion(ui.filtro === 'ideas' ? (yo ? 'Mis ideas' : 'Mis ideas para ' + esc(p.nombre)) : yo ? 'Recibidos en ' + a : 'Mis compras de ' + a, enlaceSeleccion(lista));
     if (lista.length) html += listaRegalos(D, lista, false);
     else html += `<p class="c-texto" style="margin-top:0">${ui.filtro === 'ideas' ? (yo ? 'Anota aquí lo que te gustaría recibir.' : 'Todavía no anotas ideas para ' + esc(p.nombre) + '.') : yo ? 'Nada recibido en ' + a + '.' : 'Nada comprado para ' + esc(p.nombre) + ' en ' + a + '.'}</p>`;
     if (yo && ui.filtro === 'ideas') html += `<p class="c-nota">Tus ideas las ven ${esc(nombres(D, D.personas.filter((x) => x.tipo !== 'yo').map((x) => x.id)))}. No sabrás quién te regala qué.</p>`;
     else if (!yo && ui.filtro === 'ideas') html += `<p class="c-nota">Tus ideas y compras para ${esc(p.nombre)} solo las ves tú.</p>`;
     if (!yo && ui.filtro === 'compras' && g.sinPrecio) html += `<p class="c-nota">${g.sinPrecio} ${C.plural(g.sinPrecio, 'compra sin precio no suma', 'compras sin precio no suman')} al total.</p>`;
   }
-  html += `<div class="c-acciones"><button class="d-boton" data-a="nuevo">${ico('mas', 20, 2.4)}${yo ? 'Anotar una idea' : 'Agregar para ' + esc(p.nombre)}</button></div>`;
+  if (ui.filtro !== 'quiere') html += accionesSeleccion();
+  if (!seleccion) html += `<div class="c-acciones"><button class="d-boton" data-a="nuevo">${ico('mas', 20, 2.4)}${yo ? 'Anotar una idea' : 'Agregar para ' + esc(p.nombre)}</button></div>`;
   const cumple = C.proximaFecha(C.ocasion(D, 'cumple'), p, h);
   html += '<ul class="d-lista d-vidrio" style="margin-top:16px">' +
     fila({ icono: 'calendario', titulo: 'Cumpleaños', sub: p.cumple ? C.diaMes(p.cumple) + ' · ' + enDias(C.dias(h, cumple)) : 'Sin fecha: toca para agregarla', a: 'hoja', attrs: `data-h="cumple" data-id="${esc(p.id)}"`, chev: true }) +
@@ -1291,7 +1329,7 @@ function filaCompra(D, r) {
   const oc = C.nombreOcasion(D, r) || 'Sin ocasión';
   const lugar = String(r.lugar || '').trim();
   const valor = (r.precio ? C.pesos(r.precio) : '<small>Sin precio</small>') + chipEstado(r);
-  return `<li><button class="d-fila c-fila c-regalo" data-a="ver" data-id="${esc(r.id)}">${miniatura(r)}<span class="d-texto"><strong class="c-dos-lineas">${esc(r.titulo)}</strong><span>Para ${esc(nombreDe(D, r.persona))} · ${esc(oc)}</span><span>${lugar ? 'Guardado en ' + esc(lugar) : '<em>Sin lugar anotado</em>'}</span></span><span class="d-valor">${valor}</span></button></li>`;
+  return `<li><button class="d-fila c-fila c-regalo" ${attrsFila(r)}>${marca(r)}${miniatura(r)}<span class="d-texto"><strong class="c-dos-lineas">${esc(r.titulo)}</strong><span>Para ${esc(nombreDe(D, r.persona))} · ${esc(oc)}</span><span>${lugar ? 'Guardado en ' + esc(lugar) : '<em>Sin lugar anotado</em>'}</span></span><span class="d-valor">${valor}</span></button></li>`;
 }
 function vistaComprados() {
   if (!llave) return bienvenida();
@@ -1301,9 +1339,10 @@ function vistaComprados() {
   const pagado = xs.reduce((s, r) => s + (r.precio > 0 ? r.precio : 0), 0);
   const sinLugar = xs.filter((r) => !String(r.lugar || '').trim()).length;
   let html = heroe('Regalos comprados', xs.length + ' ' + C.plural(xs.length, 'regalo', 'regalos'), [['Pagado', C.pesos(pagado)], ['Sin lugar anotado', sinLugar]]);
-  html += seccion('Del más reciente');
+  html += seccion('Del más reciente', enlaceSeleccion(xs));
   html += xs.length ? '<ul class="d-lista d-vidrio c-lista-regalos">' + xs.map((r) => filaCompra(D, r)).join('') + '</ul>'
     : '<p class="c-texto" style="margin-top:0">Todavía no hay regalos comprados. Al marcar una idea como comprada, aparece aquí.</p>';
+  html += accionesSeleccion();
   html += '<p class="c-nota">Cada regalo muestra para quién es, el motivo (la ocasión) y dónde quedó guardado. Toca uno para cambiar el lugar.</p>';
   html += estadoSync();
   return html;
@@ -1546,6 +1585,7 @@ function ayuda() {
     '<h3>Lo que ven los demás</h3><p>Las ideas que anotas para ti (en «Yo») aparecen en las versiones de los demás, como lo que quieres. Lo que anotas o compras para otra persona solo lo ves tú.</p>' +
     '<h3>Lo regalo yo</h3><p>En la lista de lo que alguien quiere, toca una idea y «Lo regalo yo»: queda en tus ideas para esa persona y los demás ven que ya la regala alguien, sin saber quién. La persona que la pidió no se entera.</p>' +
     '<h3>Ideas y compras</h3><p>Anota una idea con su foto, link, tienda y precio. Cuando la compras, márcala como comprada con el precio pagado: desde ahí suma a lo que has gastado en esa persona. Al darla, márcala como entregada.</p>' +
+    '<h3>Eliminar varios</h3><p>En tus ideas, compras, recibidos y en Comprados, toca «Seleccionar», marca los regalos y elimínalos juntos. «Limpiar lista» elimina todos los de la lista que estás viendo. No se puede deshacer.</p>' +
     '<h3>Traer datos del link</h3><p>Pega el link del producto y toca «Traer»: se buscan la foto, el nombre y el precio en la página. Algunas tiendas no lo permiten; en ese caso elige la foto desde la galería o toma una captura.</p>' +
     '<h3>Regalos comprados</h3><p>En la pestaña Comprados están los regalos que ya compraste para otras personas, con el motivo (la ocasión) y dónde quedaron guardados. Ese lugar se anota al marcar la compra o al editar el regalo.</p>' +
     '<h3>Totales y presupuestos</h3><p>Cada regalo pertenece al año de su ocasión. Tus totales y presupuestos son solo tuyos.</p>' +
@@ -1707,11 +1747,11 @@ async function regalar(autor, id) {
   avisar('Lo regalas tú', 'Los demás ven que ya la regala alguien');
 }
 const ACCIONES = {
-  tab(el) { ui.tab = el.dataset.t; ui.persona = null; guardarUI(); cerrarHoja(); window.scrollTo(0, 0); render(); },
-  persona(el) { ui.tab = 'inicio'; ui.persona = el.dataset.id; const D = datos(); ui.filtro = D && el.dataset.id === D.yo ? 'ideas' : 'quiere'; guardarUI(); cerrarHoja(); window.scrollTo(0, 0); render(); },
-  volver() { ui.persona = null; guardarUI(); window.scrollTo(0, 0); render(); },
-  anio(el) { ui.anio = +el.dataset.v === anioActual() ? null : +el.dataset.v; guardarUI(); render(); },
-  filtro(el) { ui.filtro = el.dataset.v; guardarUI(); render(); },
+  tab(el) { seleccion = null; ui.tab = el.dataset.t; ui.persona = null; guardarUI(); cerrarHoja(); window.scrollTo(0, 0); render(); },
+  persona(el) { seleccion = null; ui.tab = 'inicio'; ui.persona = el.dataset.id; const D = datos(); ui.filtro = D && el.dataset.id === D.yo ? 'ideas' : 'quiere'; guardarUI(); cerrarHoja(); window.scrollTo(0, 0); render(); },
+  volver() { seleccion = null; ui.persona = null; guardarUI(); window.scrollTo(0, 0); render(); },
+  anio(el) { seleccion = null; ui.anio = +el.dataset.v === anioActual() ? null : +el.dataset.v; guardarUI(); render(); },
+  filtro(el) { seleccion = null; ui.filtro = el.dataset.v; guardarUI(); render(); },
   nuevo(el) { if (!datos()) return avisar('Primero conecta Regalos', 'Abre tu link personal', true); abrirHoja('regalo-nuevo', { persona: el.dataset.persona || (ui.tab === 'inicio' ? ui.persona : null), ocasion: el.dataset.ocasion || null, anio: el.dataset.anio || null }); },
   ver(el) { abrirHoja('regalo', { id: el.dataset.id }); },
   'ver-deseo'(el) { abrirHoja('deseo', { autor: el.dataset.autor, id: el.dataset.id }); },
@@ -1743,6 +1783,11 @@ const ACCIONES = {
     guardarRegaloCambio(n, v === 'idea' ? 'vuelve a idea' : 'sin entregar');
     abrirHoja('regalo', { id: r.id });
   },
+  seleccionar() { seleccion = seleccion ? null : new Set(); render(); },
+  marcar(el) { const id = el.dataset.id; if (!seleccion.delete(id)) seleccion.add(id); render(); },
+  'marcar-todo'() { seleccion = new Set(seleccion.size === enPantalla.length ? [] : enPantalla); render(); },
+  'borrar-marcados'() { eliminarVarios(Array.from(seleccion || [])); },
+  limpiar() { eliminarVarios(enPantalla.slice()); },
   borrar() {
     const t = hoja.tipo;
     if (t === 'regalo' || t === 'regalo-editar') {
@@ -2002,6 +2047,7 @@ function render() {
   if (!['inicio', 'comprados', 'fechas', 'ajustes'].includes(ui.tab)) ui.tab = 'inicio';
   const D = datos();
   if (ui.persona && (!D || !C.persona(D, ui.persona))) ui.persona = null;
+  enPantalla = [];
   $('cabecera').innerHTML = cabecera();
   $('vista').innerHTML = ui.tab === 'comprados' ? vistaComprados() : ui.tab === 'fechas' ? vistaFechas() : ui.tab === 'ajustes' ? vistaAjustes() : vistaInicio();
   const p = D && ui.persona && C.persona(D, ui.persona);

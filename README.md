@@ -27,6 +27,9 @@ Internamente cada persona es un código fijo: `pablo`, `flor`, `piti` y `emi`. N
   dónde quedan guardados («Dónde queda guardado»: cajón, bodega…). Se anota al comprar o al editar el regalo.
 - **Fechas**: cumpleaños y ocasiones de los próximos 12 meses con los días que faltan. Nadie se regala a sí mismo: el
   Día de la Madre (para Flor) no le aparece a Flor. Ámbar a 14 días sin regalo comprado; rojo a 7.
+- **Eliminar varios**: en Mis ideas, Compras, Recibidos y Comprados, «Seleccionar» permite marcar regalos y
+  eliminarlos juntos; «Limpiar lista» elimina todos los de la lista a la vista (en Compras y Recibidos, solo el año
+  elegido). Ambos piden un segundo toque y no se pueden deshacer. La lista «Quiere» es de otra persona y no se borra.
 - **Ajustes**: conexión, links de la familia (solo Pablo), nombres, cumpleaños, mis presupuestos, ocasiones, apariencia
   y respaldo.
 
@@ -73,6 +76,7 @@ Cada cambio se aplica al tiro en pantalla y queda en una cola en el teléfono ha
 
 ## Versiones
 
+- **2.3.0** (27 dic 2026): selección múltiple para eliminar y «Limpiar lista» en las listas propias y en Comprados.
 - **2.2.1** (7 dic 2026): en el skin Blanco y negro, la tarjeta principal pasa a ser blanca como las demás, con un borde negro de 4 px (el doble que las otras) y su letra un paso más gruesa; en oscuro, negra con borde blanco. Solo cambia el aspecto.
 - **2.2.0** (7 dic 2026): **Skin Blanco y negro** en Ajustes → Apariencia, junto a Vidrio y Tinta electrónica, que ahora se eligen en una lista con marca: solo blanco y negro, sin grises, bordes negros de 2 px con las esquinas de iOS 27, tarjeta principal negra, cifras grandes en SF Pro Display liviana, estados sin color (punto lleno, punto hueco, pieza invertida o negrita) y fotos en color; en oscuro, todo invertido. Solo cambia el aspecto.
 - **2.1.0**: pestaña Comprados y campo «Dónde queda guardado» en los regalos comprados.
